@@ -28,7 +28,7 @@ if (fs.existsSync(zipPath)) {
 
 execFileSync(
   "zip",
-  ["-r", "-X", zipPath, ".", "-x", "*.DS_Store", "*__MACOSX*"],
+  ["-r", "-X", zipPath, ".", "-x", "*.DS_Store", "*__MACOSX*", "_metadata/*", "_metadata"],
   { cwd: EXT_DIR, stdio: "inherit" }
 );
 
