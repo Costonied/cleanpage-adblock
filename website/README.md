@@ -1,6 +1,10 @@
-# CleanPage AdBlock - Static Website
+# CleanPage AdBlock - Static Website (GitHub Primer Dark Dimmed)
 
-Self-contained static website (pure HTML + CSS + local PNG/SVG assets, zero build step, zero external CDNs or trackers).
+Self-contained static website built on official `@primer/css` (`dark_dimmed` theme) with shared layout components and instant zero-latency client-side view switching.
+
+- Every page (`index.html`, `privacy.html`, `support.html`, `terms.html`) is a real static HTML entry point that works directly with or without JavaScript (for SEO and Chrome Web Store review).
+- All four views are preloaded in the DOM and switched instantly by `app.js` using the History API without full page reloads or layout width shifts (`scrollbar-gutter: stable` + shared `1012px` shell).
+- Source components live in `scripts/build-website.mjs`; regenerate with `npm run build:website`.
 
 ## Recommended Domain
 
@@ -18,10 +22,9 @@ Serve the contents of this `website/` directory directly as static files (Nginx,
 - Index file: `index.html`
 - Custom 404 page: `404.html`
 - HTTPS enabled on `cleanpage.isavin.dev`
-- No server-side runtime, environment variables, or build commands required.
+- No server-side runtime or environment variables required.
 
-## Post-Publication Placeholders to Update
+## Post-Publication Placeholders
 
-1. **Chrome Web Store URL** in `website/index.html` (`Get CleanPage for Chrome` button currently links to `https://chromewebstore.google.com/` - replace with the published item URL once approved).
-2. **Support Email** in `website/privacy.html`, `website/support.html`, and `website/terms.html` is set to `isavin.dev@gmail.com`.
-3. If you choose a different subdomain than `cleanpage.isavin.dev`, update the canonical URLs in `website/index.html`, `website/privacy.html`, `website/robots.txt`, and `website/sitemap.xml`.
+1. **Chrome Web Store URL** in `scripts/build-website.mjs` (`Add to Chrome` button currently links to `https://chromewebstore.google.com/` - replace with the published item URL once approved and run `npm run build:website`).
+2. **Support Email** is set to `isavin.dev@gmail.com`.

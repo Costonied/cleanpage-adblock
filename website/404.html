@@ -1,52 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0c131a" />
-    <title>Page Not Found - CleanPage AdBlock</title>
+    <meta name="theme-color" content="#1c2128" />
+    <title>404 - CleanPage AdBlock</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="vendor/primer.css" />
+    <link rel="stylesheet" href="custom.css" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">
-          <img src="assets/logo-128.png" alt="CleanPage AdBlock logo" />
+  <body class="color-bg-default color-fg-default">
+    <header class="cp-header">
+      <div class="cp-shell cp-header-inner">
+        <a href="index.html" data-route="overview" class="cp-brand">
+          <img src="assets/logo-128.png" width="24" height="24" alt="" />
           <span>CleanPage AdBlock</span>
+          <span class="Label Label--secondary">v1.0.0</span>
         </a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms</a>
+        <nav class="cp-nav" aria-label="Primary">
+          <a href="index.html" data-route="overview" class="cp-nav-link">Overview</a>
+          <a href="privacy.html" data-route="privacy" class="cp-nav-link">Privacy Policy</a>
+          <a href="support.html" data-route="support" class="cp-nav-link">Support</a>
+          <a href="terms.html" data-route="terms" class="cp-nav-link">Terms</a>
         </nav>
       </div>
     </header>
 
-    <main class="doc-wrap">
-      <div class="container container-doc" style="text-align: center">
-        <div class="doc-card">
-          <div class="eyebrow">Error 404</div>
-          <h1 style="font-size: 32px; margin-bottom: 12px; color: #edf3f8">
-            Page not found
-          </h1>
-          <p style="color: var(--text-muted); margin-bottom: 24px">
-            The page you requested does not exist on CleanPage AdBlock.
-          </p>
-          <a class="btn btn-primary" href="index.html">Back to Home</a>
-        </div>
+    <main class="cp-shell cp-main">
+      <div class="Box p-5 text-center">
+        <h1 class="f2 color-fg-default mb-2">404 - Page not found</h1>
+        <p class="color-fg-muted mb-4">The page you requested does not exist on cleanpage.isavin.dev.</p>
+        <a href="index.html" class="btn btn-primary">Return to Overview</a>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>CleanPage AdBlock - Built for a quieter, faster web.</div>
-        <div class="footer-links">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms of Use</a>
+    <footer class="cp-footer">
+      <div class="cp-shell cp-footer-inner">
+        <span>CleanPage AdBlock - cleanpage.isavin.dev</span>
+        <div class="cp-footer-links">
+          <a href="index.html" data-route="overview">Overview</a>
+          <a href="privacy.html" data-route="privacy">Privacy Policy</a>
+          <a href="support.html" data-route="support">Support</a>
+          <a href="terms.html" data-route="terms">Terms of Use</a>
         </div>
       </div>
     </footer>

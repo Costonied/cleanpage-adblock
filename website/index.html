@@ -1,412 +1,440 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0c131a" />
-    <title>CleanPage AdBlock - Fast, Privacy-First Ad Blocker for Chrome</title>
-    <meta
-      name="description"
-      content="CleanPage AdBlock is a lightweight Chrome Manifest V3 extension that blocks ads, trackers, and cookie banners 100% locally with zero telemetry."
-    />
-    <meta property="og:title" content="CleanPage AdBlock for Chrome" />
-    <meta
-      property="og:description"
-      content="Fast, privacy-first ad and tracker blocker built natively on Chrome Manifest V3. 100% local, zero telemetry."
-    />
+    <meta name="theme-color" content="#1c2128" />
+    <title>CleanPage AdBlock - Chrome Manifest V3 Ad Blocker</title>
+    <meta name="description" content="Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest." />
+    <link rel="canonical" href="https://cleanpage.isavin.dev/" />
+    <meta property="og:title" content="CleanPage AdBlock - Chrome Manifest V3 Ad Blocker" />
+    <meta property="og:description" content="Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cleanpage.isavin.dev/" />
-    <meta
-      property="og:image"
-      content="https://cleanpage.isavin.dev/assets/og-cover.png"
-    />
+    <meta property="og:image" content="https://cleanpage.isavin.dev/assets/og-cover.png" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="apple-touch-icon" href="assets/logo-128.png" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="vendor/primer.css" />
+    <link rel="stylesheet" href="custom.css" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">
-          <img src="assets/logo-128.png" alt="CleanPage AdBlock logo" />
+  <body class="color-bg-default color-fg-default">
+    <header class="cp-header">
+      <div class="cp-shell cp-header-inner">
+        <a href="index.html" data-route="overview" class="cp-brand">
+          <img src="assets/logo-128.png" width="24" height="24" alt="" />
           <span>CleanPage AdBlock</span>
+          <span class="Label Label--secondary">v1.0.0</span>
         </a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="#features">Features</a>
-          <a href="#permissions">Permissions</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms</a>
+        <nav class="cp-nav" aria-label="Primary">
+          <a href="index.html" data-route="overview" class="cp-nav-link" aria-current="page">Overview</a>
+          <a href="privacy.html" data-route="privacy" class="cp-nav-link">Privacy Policy</a>
+          <a href="support.html" data-route="support" class="cp-nav-link">Support</a>
+          <a href="terms.html" data-route="terms" class="cp-nav-link">Terms</a>
         </nav>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="container">
-          <div class="eyebrow">Chrome Manifest V3 - 100% Local</div>
-          <h1>Browse faster without ads, trackers, or cookie popups</h1>
-          <p class="hero-lead">
-            CleanPage AdBlock is a lightweight, privacy-first blocker for Google
-            Chrome. Every network rule and cosmetic filter runs directly inside
-            your browser with zero telemetry and zero external servers.
-          </p>
-          <div class="hero-actions">
-            <a
-              class="btn btn-primary"
-              href="https://chromewebstore.google.com/"
-              rel="noopener noreferrer"
-            >
-              Get CleanPage for Chrome
-            </a>
-            <a class="btn btn-secondary" href="privacy.html">
-              Read Privacy Policy
-            </a>
-          </div>
-          <div class="trust-row">
-            <span class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              Native declarativeNetRequest
-            </span>
-            <span class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              Zero data collection
-            </span>
-            <span class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              No remote code
-            </span>
-            <span class="trust-item">
-              <span class="trust-dot" aria-hidden="true"></span>
-              Custom rules &amp; allowlist
-            </span>
-          </div>
+    <main class="cp-shell cp-main">
+      <div class="Subhead">
+        <h1 class="Subhead-heading">CleanPage AdBlock for Google Chrome</h1>
+        <div class="Subhead-actions">
+          <a
+            href="https://chromewebstore.google.com/"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Add to Chrome
+          </a>
+          <a href="privacy.html" data-route="privacy" class="btn">Privacy Policy</a>
         </div>
-      </section>
-
-      <section class="section" id="features">
-        <div class="container">
-          <div class="section-header">
-            <h2>Focused protection without bloat</h2>
-            <p>
-              Designed to stay fast and predictable while giving you full
-              control over every website you visit.
-            </p>
-          </div>
-
-          <div class="feature-grid">
-            <article class="card">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <path
-                    d="M12 2.5L4.5 5.5V11.2C4.5 16.2 7.7 20.5 12 22C16.3 20.5 19.5 16.2 19.5 11.2V5.5L12 2.5Z"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M8.8 12.2L11 14.4L15.6 9.6"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-              <h3>Network Ad &amp; Tracker Blocking</h3>
-              <p>
-                Built on Chrome's native declarativeNetRequest API with separate
-                filter lists for ads, analytics trackers, social widgets, and
-                intrusive overlays.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <rect
-                    x="3"
-                    y="4"
-                    width="18"
-                    height="16"
-                    rx="3"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                  />
-                  <path
-                    d="M3 9H21"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                  />
-                </svg>
-              </div>
-              <h3>Clean Cosmetic Filtering</h3>
-              <p>
-                Removes leftover empty banner slots and sticky cookie banners
-                early at page load so articles remain clean and readable.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="8.5"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                  />
-                  <path
-                    d="M12 7.5V12L15 14"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-              <h3>One-Click Site Allowlist</h3>
-              <p>
-                Pause or resume protection on the current website directly from
-                the toolbar popup, or manage your trusted sites list in
-                Settings.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <path
-                    d="M4 7H20M4 12H14M4 17H17"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-              <h3>Custom Domains &amp; CSS Rules</h3>
-              <p>
-                Block additional domains with dynamic DNR rules and hide
-                specific page sections using your own CSS selectors.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <path
-                    d="M12 3V15M12 15L7.5 10.5M12 15L16.5 10.5"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M4 18.5H20"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-              <h3>JSON Backup &amp; Sync</h3>
-              <p>
-                Your preferences sync through your Chrome profile and can be
-                exported or imported as a plain JSON file at any time.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <rect
-                    x="5"
-                    y="11"
-                    width="14"
-                    height="9"
-                    rx="2.5"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                  />
-                  <path
-                    d="M8.5 11V7.5A3.5 3.5 0 0 1 15.5 7.5V11"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                  />
-                </svg>
-              </div>
-              <h3>Strict Local Privacy</h3>
-              <p>
-                No analytics SDKs, no browsing history collection, and no
-                remote code downloads. Everything executes locally on your
-                device.
-              </p>
-            </article>
-          </div>
+        <div class="Subhead-description">
+          Lightweight, 100% local ad and tracker blocker built natively on Chrome Manifest V3
+          <code>declarativeNetRequest</code>. Zero telemetry, zero external servers, zero remote code.
         </div>
-      </section>
+      </div>
 
-      <section class="section" id="preview">
-        <div class="container">
-          <div class="section-header">
-            <h2>Inside CleanPage AdBlock</h2>
-            <p>
-              Clear live counters in the popup and straightforward controls in
-              the Settings tab.
-            </p>
+      <div class="cp-layout">
+        <div>
+          <section class="cp-view" data-view="overview">
+          <div class="flash mb-4">
+            <strong>Privacy guarantee:</strong> CleanPage AdBlock never reads, logs, transmits, or sells
+            browsing history or page contents. All filter lists are statically bundled inside the extension package.
           </div>
 
-          <div class="showcase-grid">
-            <figure class="shot-card">
-              <img
-                src="assets/screenshot-popup.png"
-                alt="CleanPage AdBlock popup showing blocked requests and filter category switches"
-                loading="lazy"
-              />
-              <figcaption class="shot-caption">
-                <h3>Instant Popup Controls</h3>
-                <p>
-                  View blocked requests and hidden elements on the active tab,
-                  or toggle categories in one click.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="shot-card">
-              <img
-                src="assets/screenshot-options.png"
-                alt="CleanPage AdBlock settings page with allowlist, custom domains, and CSS selectors"
-                loading="lazy"
-              />
-              <figcaption class="shot-caption">
-                <h3>Custom Filters &amp; Backup</h3>
-                <p>
-                  Manage trusted domains, add custom block rules, write CSS
-                  selectors, and export JSON backups.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="shot-card">
-              <img
-                src="assets/screenshot-blocking.png"
-                alt="Comparison showing a cluttered web page versus a clean page with CleanPage AdBlock"
-                loading="lazy"
-              />
-              <figcaption class="shot-caption">
-                <h3>Cleaner Web Pages</h3>
-                <p>
-                  Stops heavy ad scripts before they load and hides empty ad
-                  containers and cookie prompts.
-                </p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="permissions">
-        <div class="container">
-          <div class="section-header">
-            <h2>Transparent Browser Permissions</h2>
-            <p>
-              Every permission requested by CleanPage AdBlock has a single,
-              local purpose. See the full breakdown in our
-              <a href="privacy.html">Privacy Policy</a>.
-            </p>
+          <div class="Box mb-4">
+            <div class="Box-header d-flex flex-items-center flex-justify-between">
+              <h2 class="Box-title">Bundled Filter Lists (158 static rules)</h2>
+              <span class="Label Label--success">Manifest V3 DNR</span>
+            </div>
+            <ul>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/ads.json</code>
+                    <span class="Label Label--success ml-2">Enabled by default</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Advertising networks, display banners, pop-unders, and video ad servers.
+                  </div>
+                </div>
+                <span class="Counter ml-3">80</span>
+              </li>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/trackers.json</code>
+                    <span class="Label Label--success ml-2">Enabled by default</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Analytics counters, session replay scripts, and third-party tracking pixels.
+                  </div>
+                </div>
+                <span class="Counter ml-3">45</span>
+              </li>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/annoyances.json</code>
+                    <span class="Label Label--success ml-2">Enabled by default</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Cookie consent managers, push notification prompts, and promotional overlays.
+                  </div>
+                </div>
+                <span class="Counter ml-3">15</span>
+              </li>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/social.json</code>
+                    <span class="Label Label--secondary ml-2">Optional</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Third-party social share widgets and cross-site social tracking pixels.
+                  </div>
+                </div>
+                <span class="Counter ml-3">18</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="permissions-list">
-            <div class="perm-item">
-              <code>declarativeNetRequest</code>
-              <p>
-                Blocks network requests to ad networks, trackers, and custom
-                blocked domains natively in Chrome without inspecting request
-                payloads.
-              </p>
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h2 class="Box-title">Interface Preview</h2>
             </div>
-            <div class="perm-item">
-              <code>declarativeNetRequestFeedback</code>
-              <p>
-                Reads the matched rule count for your active tab locally so the
-                popup displays an accurate blocked-request counter.
-              </p>
+            <div class="Box-body">
+              <div class="cp-shot-grid">
+                <div>
+                  <img
+                    src="assets/screenshot-popup.png"
+                    alt="CleanPage AdBlock popup"
+                    class="cp-shot mb-2"
+                    loading="eager"
+                  />
+                  <div class="f6 color-fg-muted">
+                    <strong>Toolbar popup:</strong> live per-tab counters, one-click allowlist pause, and category switches.
+                  </div>
+                </div>
+                <div>
+                  <img
+                    src="assets/screenshot-options.png"
+                    alt="CleanPage AdBlock settings page"
+                    class="cp-shot mb-2"
+                    loading="eager"
+                  />
+                  <div class="f6 color-fg-muted">
+                    <strong>Settings page:</strong> allowlist, custom blocked domains, custom CSS selectors, and JSON backup.
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="perm-item">
-              <code>storage</code>
-              <p>
-                Saves your filter category switches, allowlist, custom domains,
-                and CSS selectors locally inside your Chrome profile.
-              </p>
+          </div>
+
+          <div class="Box">
+            <div class="Box-header">
+              <h2 class="Box-title">Permissions Breakdown</h2>
             </div>
-            <div class="perm-item">
-              <code>tabs</code> &amp; <code>http(s)://*/*</code>
+            <div class="overflow-auto">
+              <table class="cp-perm-table">
+                <thead>
+                  <tr>
+                    <th>Permission</th>
+                    <th>Usage</th>
+                    <th>External data</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>declarativeNetRequest</code></td>
+                    <td class="color-fg-muted">
+                      Executes static filter lists and dynamic allowlist / custom domain rules inside Chrome.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>declarativeNetRequestFeedback</code></td>
+                    <td class="color-fg-muted">
+                      Calls <code>getMatchedRules()</code> locally for the active tab to render the popup counter.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>storage</code></td>
+                    <td class="color-fg-muted">
+                      Persists preferences, allowlist, custom domains, and CSS selectors in <code>chrome.storage.sync</code>.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>tabs</code></td>
+                    <td class="color-fg-muted">
+                      Reads the active tab's hostname when opening the popup to pause or resume protection per site.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>http(s)://*/*</code></td>
+                    <td class="color-fg-muted">
+                      Applies local cosmetic hiding CSS at <code>document_start</code> and enables per-tab matched counts.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+          <section class="cp-view" data-view="privacy" hidden>
+          <div class="Box">
+            <div class="Box-header d-flex flex-justify-between flex-items-center">
+              <span class="Box-title">PRIVACY_POLICY.md</span>
+              <span class="f6 color-fg-muted">Effective December 23, 2026</span>
+            </div>
+            <div class="Box-body p-4 markdown-body">
+              <h1>Privacy Policy</h1>
+
+              <div class="flash mb-4">
+                <strong>Summary:</strong> CleanPage AdBlock collects zero personal data, browsing history, or telemetry.
+                All filtering runs 100% locally in your Chrome browser.
+              </div>
+
+              <h2>1. Information We Do Not Collect</h2>
+              <p>CleanPage AdBlock does <strong>not</strong> collect, store on external servers, transmit, or sell:</p>
+              <ul>
+                <li>Browsing history, visited URLs, or search queries</li>
+                <li>Web page content, form inputs, or cookies</li>
+                <li>IP addresses, personal identifiers, or device fingerprints</li>
+                <li>Analytics telemetry, crash logs, or advertising data</li>
+              </ul>
+              <p>No remote code is loaded and zero external servers are contacted by the extension.</p>
+
+              <h2>2. Local Rule Evaluation</h2>
               <p>
-                Reads the active tab's hostname when you open the popup to
-                toggle site allowlist status and applies local cosmetic hiding
-                rules on web pages.
+                All filter lists (ads, trackers, social widgets, annoyances) and cosmetic CSS rules are statically bundled
+                in the extension package and evaluated locally via Chrome's <code>declarativeNetRequest</code> engine and
+                local content scripts.
+              </p>
+
+              <h2>3. Locally Stored Settings</h2>
+              <p>
+                Your preferences (filter categories, global toggle, badge counter, allowlist, custom blocked domains, and
+                custom CSS selectors) are stored exclusively in <code>chrome.storage.sync</code> within your Chrome profile.
+                The developer has no access to this storage.
+              </p>
+
+              <h2>4. Browser Permissions</h2>
+              <ul>
+                <li><code>declarativeNetRequest</code> - Blocks ad, tracker, social, and annoyance requests locally.</li>
+                <li><code>declarativeNetRequestFeedback</code> - Reads active-tab matched rule counts locally for the popup counter.</li>
+                <li><code>storage</code> - Saves your extension configuration locally in Chrome.</li>
+                <li><code>tabs</code> - Reads the active tab hostname when opening the popup to toggle site allowlist status.</li>
+                <li><code>http://*/*</code> &amp; <code>https://*/*</code> - Applies local cosmetic hiding styles and enables per-tab counts.</li>
+              </ul>
+
+              <h2>5. Chrome Web Store User Data Policy</h2>
+              <p>
+                CleanPage AdBlock complies fully with the Chrome Web Store User Data Policy, including Limited Use requirements.
+                No user data is collected, transferred, or used for advertising or profiling.
+              </p>
+
+              <h2>6. Website Privacy</h2>
+              <p>
+                This static website (<code>cleanpage.isavin.dev</code>) uses no tracking cookies and loads no third-party
+                analytics or advertising scripts.
+              </p>
+
+              <h2>7. Contact</h2>
+              <p>
+                For privacy questions, contact <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a> or visit
+                <a href="support.html" data-route="support">Support</a>.
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+          <section class="cp-view" data-view="support" hidden>
+          <div class="Box">
+            <div class="Box-header">
+              <span class="Box-title">SUPPORT.md</span>
+            </div>
+            <div class="Box-body p-4 markdown-body">
+              <h1>Support &amp; Troubleshooting</h1>
 
-      <section class="section" id="faq">
-        <div class="container">
-          <div class="section-header">
-            <h2>Frequently Asked Questions</h2>
+              <h2>1. Website not working as expected</h2>
+              <ol>
+                <li>Click the <strong>CleanPage AdBlock</strong> icon in the Chrome toolbar.</li>
+                <li>Click <strong>Pause on this site</strong> to add the domain to your allowlist.</li>
+                <li>Click <strong>Reload</strong> to refresh the page.</li>
+              </ol>
+              <p>
+                Alternatively, keep <strong>Ads &amp; Banners</strong> active and disable only
+                <strong>Cookie Banners &amp; Annoyances</strong> or <strong>Trackers &amp; Analytics</strong> in the popup.
+              </p>
+
+              <h2>2. Custom blocked domains and CSS selectors</h2>
+              <p>Open <strong>Settings &amp; custom filters</strong> from the popup:</p>
+              <ul>
+                <li>Add domains such as <code>ads.example.com</code> under <strong>Custom Blocked Domains</strong>.</li>
+                <li>Add one CSS selector per line (for example, <code>.promo-banner</code>) under <strong>Custom CSS Selectors</strong>.</li>
+              </ul>
+
+              <h2>3. Backup, import, and reset</h2>
+              <p>
+                Use <strong>Export JSON</strong> and <strong>Import JSON</strong> in Settings to back up or transfer rules,
+                or click <strong>Reset to defaults</strong> to restore default categories.
+              </p>
+
+              <h2>4. Contact developer</h2>
+              <div class="flash">
+                Email <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a> with the affected website domain,
+                your Chrome version, and your enabled filter categories.
+              </div>
+            </div>
+          </div>
+        </section>
+          <section class="cp-view" data-view="terms" hidden>
+          <div class="Box">
+            <div class="Box-header d-flex flex-justify-between flex-items-center">
+              <span class="Box-title">TERMS.md</span>
+              <span class="f6 color-fg-muted">Effective December 23, 2026</span>
+            </div>
+            <div class="Box-body p-4 markdown-body">
+              <h1>Terms of Use</h1>
+
+              <h2>1. Acceptance</h2>
+              <p>By installing or using CleanPage AdBlock or visiting this website, you agree to these Terms of Use.</p>
+
+              <h2>2. License</h2>
+              <p>CleanPage AdBlock is provided free of charge under the MIT License for personal and commercial browsing.</p>
+
+              <h2>3. Filtering &amp; Third-Party Websites</h2>
+              <ul>
+                <li>Third-party websites change frequently; no guarantee is made that every advertisement or tracker on every website will be blocked.</li>
+                <li>You may pause blocking on any site via the allowlist if a page depends on filtered scripts.</li>
+                <li>You are responsible for custom blocked domains and CSS selectors that you add.</li>
+              </ul>
+
+              <h2>4. Warranty &amp; Liability</h2>
+              <p>
+                The extension and website are provided "as is", without warranty of any kind. To the maximum extent
+                permitted by law, the developer is not liable for indirect, incidental, or consequential damages.
+              </p>
+
+              <h2>5. Privacy</h2>
+              <p>
+                Your use of CleanPage AdBlock is also governed by our
+                <a href="privacy.html" data-route="privacy">Privacy Policy</a>.
+              </p>
+
+              <h2>6. Contact</h2>
+              <p>Questions may be sent to <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a>.</p>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <aside aria-label="Package summary and links">
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h2 class="Box-title">Package Details</h2>
+            </div>
+            <div class="Box-body f5">
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Version</span>
+                <code>1.0.0</code>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Manifest</span>
+                <code>V3</code>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Chrome</span>
+                <span>114+</span>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Package size</span>
+                <span>39.4 KB</span>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Languages</span>
+                <span>EN, RU</span>
+              </div>
+              <div class="d-flex flex-justify-between">
+                <span class="color-fg-muted">License</span>
+                <span>MIT</span>
+              </div>
+            </div>
           </div>
 
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>Does CleanPage AdBlock collect or sell any browsing data?</summary>
-              <p>
-                No. CleanPage AdBlock does not collect, transmit, store on
-                external servers, or sell any browsing history, page content, or
-                telemetry. All filtering runs 100% locally in Chrome.
-              </p>
-            </details>
-
-            <details class="faq-item">
-              <summary>How do I pause blocking on a specific website?</summary>
-              <p>
-                Click the CleanPage AdBlock icon in the Chrome toolbar while
-                visiting the website, then click "Pause on this site" and reload
-                the tab. You can manage all trusted domains anytime in Settings.
-              </p>
-            </details>
-
-            <details class="faq-item">
-              <summary>Why is CleanPage AdBlock built on Manifest V3?</summary>
-              <p>
-                Manifest V3 uses Chrome's native declarativeNetRequest engine,
-                which evaluates rules inside the browser itself for faster page
-                loads, lower memory consumption, and stronger privacy guarantees.
-              </p>
-            </details>
-
-            <details class="faq-item">
-              <summary>Where can I get help or report a broken website?</summary>
-              <p>
-                Visit the <a href="support.html">Support page</a> for
-                troubleshooting steps and developer contact details.
-              </p>
-            </details>
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h2 class="Box-title">Key Capabilities</h2>
+            </div>
+            <ul>
+              <li class="Box-row f5 color-fg-muted">
+                <strong class="color-fg-default d-block">Cosmetic filtering</strong>
+                Collapses leftover ad placeholders and cookie banners locally.
+              </li>
+              <li class="Box-row f5 color-fg-muted">
+                <strong class="color-fg-default d-block">Per-site allowlist</strong>
+                Priority-100 allow rules pause blocking on trusted sites immediately.
+              </li>
+              <li class="Box-row f5 color-fg-muted">
+                <strong class="color-fg-default d-block">Custom rules &amp; JSON backup</strong>
+                Add custom domains and CSS selectors, export or import JSON anytime.
+              </li>
+            </ul>
           </div>
-        </div>
-      </section>
+
+          <div class="Box">
+            <div class="Box-header">
+              <h2 class="Box-title">Documentation</h2>
+            </div>
+            <ul>
+              <li class="Box-row"><a href="index.html" data-route="overview" class="cp-sidebar-link" aria-current="page">Overview</a></li>
+              <li class="Box-row"><a href="privacy.html" data-route="privacy" class="cp-sidebar-link">Privacy Policy</a></li>
+              <li class="Box-row"><a href="support.html" data-route="support" class="cp-sidebar-link">Support & Troubleshooting</a></li>
+              <li class="Box-row"><a href="terms.html" data-route="terms" class="cp-sidebar-link">Terms of Use</a></li>
+              <li class="Box-row">
+                <a href="mailto:isavin.dev@gmail.com" class="cp-sidebar-link">isavin.dev@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>CleanPage AdBlock - Built for a quieter, faster web.</div>
-        <div class="footer-links">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms of Use</a>
+    <footer class="cp-footer">
+      <div class="cp-shell cp-footer-inner">
+        <span>CleanPage AdBlock - cleanpage.isavin.dev</span>
+        <div class="cp-footer-links">
+          <a href="index.html" data-route="overview">Overview</a>
+          <a href="privacy.html" data-route="privacy">Privacy Policy</a>
+          <a href="support.html" data-route="support">Support</a>
+          <a href="terms.html" data-route="terms">Terms of Use</a>
         </div>
       </div>
     </footer>
+    <script src="app.js" defer></script>
   </body>
 </html>

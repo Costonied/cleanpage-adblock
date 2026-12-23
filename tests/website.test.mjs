@@ -5,27 +5,36 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEBSITE_DIR = path.resolve(__dirname, "../website");
+const ROOT = path.resolve(__dirname, "..");
+const WEBSITE_DIR = path.resolve(ROOT, "website");
 
-const HTML_PAGES = [
-  "index.html",
-  "privacy.html",
-  "support.html",
-  "terms.html",
-  "404.html",
+const ROUTE_PAGES = [
+  { file: "index.html", view: "overview" },
+  { file: "privacy.html", view: "privacy" },
+  { file: "support.html", view: "support" },
+  { file: "terms.html", view: "terms" },
 ];
 
-test("website contains all required pages and static files", () => {
+const ALL_HTML = [...ROUTE_PAGES.map((r) => r.file), "404.html"];
+
+test("website contains all required Primer files and no leftover variants folder", () => {
+  assert.equal(
+    fs.existsSync(path.join(ROOT, "website-variants")),
+    false,
+    "Temporary website-variants directory should be removed"
+  );
+
   for (const rel of [
-    ...HTML_PAGES,
-    "styles.css",
+    ...ALL_HTML,
+    "vendor/primer.css",
+    "custom.css",
+    "app.js",
     "robots.txt",
     "sitemap.xml",
     "assets/favicon.svg",
     "assets/logo-128.png",
     "assets/screenshot-popup.png",
     "assets/screenshot-options.png",
-    "assets/screenshot-blocking.png",
     "assets/og-cover.png",
   ]) {
     assert.equal(
@@ -37,7 +46,7 @@ test("website contains all required pages and static files", () => {
 });
 
 test("website HTML pages are English-only, have no long dashes, and load no external scripts", () => {
-  for (const page of HTML_PAGES) {
+  for (const page of ALL_HTML) {
     const html = fs.readFileSync(path.join(WEBSITE_DIR, page), "utf8");
     assert.equal(
       /[А-Яа-яЁё]/.test(html),
@@ -50,16 +59,37 @@ test("website HTML pages are English-only, have no long dashes, and load no exte
       `Found en-dash or em-dash in website/${page}`
     );
     assert.equal(
-      /<script\b/i.test(html),
+      /<script[^>]+src=["']https?:\/\//i.test(html),
       false,
-      `Unexpected script tag in static website/${page}`
+      `External script not allowed in website/${page}`
     );
-    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">/);
+  }
+});
+
+test("each main route preloads all 4 views with only its own view visible initially", () => {
+  for (const { file, view } of ROUTE_PAGES) {
+    const html = fs.readFileSync(path.join(WEBSITE_DIR, file), "utf8");
+    for (const candidate of ROUTE_PAGES) {
+      if (candidate.view === view) {
+        assert.match(
+          html,
+          new RegExp(`<section class="cp-view" data-view="${candidate.view}">`),
+          `${file} should have active view "${candidate.view}" without hidden attribute`
+        );
+      } else {
+        assert.match(
+          html,
+          new RegExp(`<section class="cp-view" data-view="${candidate.view}" hidden>`),
+          `${file} should preload view "${candidate.view}" with hidden attribute`
+        );
+      }
+    }
   }
 });
 
 test("website internal href/src references resolve to existing files", () => {
-  for (const page of HTML_PAGES) {
+  for (const page of ALL_HTML) {
     const html = fs.readFileSync(path.join(WEBSITE_DIR, page), "utf8");
     const matches = html.matchAll(/(?:href|src)="([^"]+)"/g);
     for (const [, rawTarget] of matches) {
@@ -73,46 +103,11 @@ test("website internal href/src references resolve to existing files", () => {
       }
       const cleanPath = rawTarget.split("#", 1)[0].split("?", 1)[0];
       if (!cleanPath) continue;
-      const targetFull = path.join(WEBSITE_DIR, cleanPath);
       assert.equal(
-        fs.existsSync(targetFull),
+        fs.existsSync(path.join(WEBSITE_DIR, cleanPath)),
         true,
         `Broken relative link "${rawTarget}" in website/${page}`
       );
-    }
-  }
-});
-
-test("all three design variants are complete, English-only, and have valid links", () => {
-  const variantsRoot = path.resolve(__dirname, "../website-variants");
-  assert.equal(fs.existsSync(path.join(variantsRoot, "index.html")), true);
-
-  for (const variant of ["shadcn", "primer", "swiss"]) {
-    const dir = path.join(variantsRoot, variant);
-    for (const page of HTML_PAGES) {
-      const full = path.join(dir, page);
-      assert.equal(fs.existsSync(full), true, `Missing ${variant}/${page}`);
-      const html = fs.readFileSync(full, "utf8");
-      assert.equal(/[А-Яа-яЁё]/.test(html), false, `Cyrillic found in ${variant}/${page}`);
-      assert.equal(/[–—]/.test(html), false, `Long dash found in ${variant}/${page}`);
-      const matches = html.matchAll(/(?:href|src)="([^"]+)"/g);
-      for (const [, rawTarget] of matches) {
-        if (
-          rawTarget.startsWith("http://") ||
-          rawTarget.startsWith("https://") ||
-          rawTarget.startsWith("mailto:") ||
-          rawTarget.startsWith("#")
-        ) {
-          continue;
-        }
-        const cleanPath = rawTarget.split("#", 1)[0].split("?", 1)[0];
-        if (!cleanPath) continue;
-        assert.equal(
-          fs.existsSync(path.join(dir, cleanPath)),
-          true,
-          `Broken link "${rawTarget}" in ${variant}/${page}`
-        );
-      }
     }
   }
 });
