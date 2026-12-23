@@ -74,7 +74,14 @@ function renderSubhead() {
           >
             Add to Chrome
           </a>
-          <a href="privacy.html" data-route="privacy" class="btn">Privacy Policy</a>
+          <a
+            href="https://github.com/Costonied/cleanpage-adblock"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            View on GitHub
+          </a>
         </div>
         <div class="Subhead-description">
           Lightweight, 100% local ad and tracker blocker built natively on Chrome Manifest V3
@@ -151,6 +158,14 @@ function renderSidebar(activeRouteId) {
               ${docLink("privacy", "privacy.html", "Privacy Policy")}
               ${docLink("support", "support.html", "Support & Troubleshooting")}
               ${docLink("terms", "terms.html", "Terms of Use")}
+              <li class="Box-row">
+                <a
+                  href="https://github.com/Costonied/cleanpage-adblock"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cp-sidebar-link"
+                >GitHub Repository</a>
+              </li>
               <li class="Box-row">
                 <a href="mailto:isavin.dev@gmail.com" class="cp-sidebar-link">isavin.dev@gmail.com</a>
               </li>
@@ -420,8 +435,14 @@ function renderSupportView(isActive) {
 
               <h2>4. Contact developer</h2>
               <div class="flash">
-                Email <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a> with the affected website domain,
-                your Chrome version, and your enabled filter categories.
+                Open an issue on
+                <a
+                  href="https://github.com/Costonied/cleanpage-adblock/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >GitHub Issues</a>
+                or email <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a> with the affected website
+                domain, your Chrome version, and your enabled filter categories.
               </div>
             </div>
           </div>
@@ -479,6 +500,11 @@ function renderFooter() {
           <a href="privacy.html" data-route="privacy">Privacy Policy</a>
           <a href="support.html" data-route="support">Support</a>
           <a href="terms.html" data-route="terms">Terms of Use</a>
+          <a
+            href="https://github.com/Costonied/cleanpage-adblock"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub</a>
         </div>
       </div>
     </footer>`;
@@ -505,6 +531,7 @@ function renderStructuredData() {
     operatingSystem: "Chrome",
     softwareVersion: "1.0.0",
     url: "https://cleanpage.isavin.dev/",
+    sameAs: "https://github.com/Costonied/cleanpage-adblock",
     description:
       "Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest.",
     license: "https://opensource.org/licenses/MIT",
