@@ -23,5 +23,5 @@ Serve the contents of this `website/` directory directly as static files (Nginx,
 ## Post-Publication Placeholders to Update
 
 1. **Chrome Web Store URL** in `website/index.html` (`Get CleanPage for Chrome` button currently links to `https://chromewebstore.google.com/` - replace with the published item URL once approved).
-2. **Support Email** in `website/privacy.html`, `website/support.html`, and `website/terms.html` (currently set to `support@isavin.dev` - replace if you prefer another mailbox).
+2. **Support Email** in `website/privacy.html`, `website/support.html`, and `website/terms.html` is set to `isavin.dev@gmail.com`.
 3. If you choose a different subdomain than `cleanpage.isavin.dev`, update the canonical URLs in `website/index.html`, `website/privacy.html`, `website/robots.txt`, and `website/sitemap.xml`.
