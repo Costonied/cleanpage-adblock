@@ -274,6 +274,8 @@ main {
 
 .cp-shot {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
   display: block;
   border-radius: 6px;
   border: 1px solid var(--gh-border);
