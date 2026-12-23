@@ -31,7 +31,7 @@
 - `scripts/generate-assets.mjs` - генерация иконок и графики для Chrome Web Store
 - `tests/` - юнит- и интеграционные тесты (`node --test`)
 - `store-assets/` - готовые иконки, промо-плитки, скриншоты (`1280x800`), тексты карточки и ответы для Privacy Practices
-- `website/` - готовый статический веб-сайт на английском языке (главная, Privacy Policy, Support, Terms of Use, 404) для публикации на `cleanpage.isavin.dev`
+- `docs/` - готовый статический сайт для GitHub Pages на `cleanpage.isavin.dev` (главная, Privacy Policy, Support, Terms of Use, 404)
 - `CHROME_WEB_STORE.md` - пошаговое руководство публикации в Chrome Web Store
 - `PRIVACY_POLICY.md` и `docs/privacy-policy.html` - политика конфиденциальности
 
@@ -45,6 +45,9 @@ npm run check
 
 # Сборка релизного ZIP-пакета для Chrome Web Store
 npm run build
+
+# Перегенерация HTML сайта перед коммитом
+npm run build:website
 
 # Перегенерация иконок и CWS-ассетов (требуется rsvg-convert)
 node scripts/generate-assets.mjs

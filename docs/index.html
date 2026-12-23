@@ -6,22 +6,24 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1c2128" />
     <meta name="robots" content="index, follow" />
-    <title>Privacy Policy - CleanPage AdBlock</title>
-    <meta name="description" content="Privacy Policy for CleanPage AdBlock Chrome extension. 100% local filtering with zero data collection, zero analytics, and zero remote code." />
-    <link rel="canonical" href="https://cleanpage.isavin.dev/privacy.html" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>CleanPage AdBlock - Chrome Manifest V3 Ad Blocker</title>
+    <meta name="description" content="Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest." />
+    <link rel="canonical" href="https://cleanpage.isavin.dev/" />
     <meta property="og:site_name" content="CleanPage AdBlock" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Privacy Policy - CleanPage AdBlock" />
-    <meta property="og:description" content="Privacy Policy for CleanPage AdBlock Chrome extension. 100% local filtering with zero data collection, zero analytics, and zero remote code." />
+    <meta property="og:title" content="CleanPage AdBlock - Chrome Manifest V3 Ad Blocker" />
+    <meta property="og:description" content="Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cleanpage.isavin.dev/privacy.html" />
+    <meta property="og:url" content="https://cleanpage.isavin.dev/" />
     <meta property="og:image" content="https://cleanpage.isavin.dev/assets/og-cover.png" />
     <meta property="og:image:width" content="1400" />
     <meta property="og:image:height" content="560" />
     <meta property="og:image:alt" content="CleanPage AdBlock Chrome extension preview" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Privacy Policy - CleanPage AdBlock" />
-    <meta name="twitter:description" content="Privacy Policy for CleanPage AdBlock Chrome extension. 100% local filtering with zero data collection, zero analytics, and zero remote code." />
+    <meta name="twitter:title" content="CleanPage AdBlock - Chrome Manifest V3 Ad Blocker" />
+    <meta name="twitter:description" content="Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest." />
     <meta name="twitter:image" content="https://cleanpage.isavin.dev/assets/og-cover.png" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -32,6 +34,7 @@
     <link rel="preload" href="vendor/primer.css" as="style" />
     <link rel="stylesheet" href="vendor/primer.css" />
     <link rel="stylesheet" href="custom.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CleanPage AdBlock","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","softwareVersion":"1.0.0","url":"https://cleanpage.isavin.dev/","sameAs":"https://github.com/Costonied/cleanpage-adblock","description":"Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest.","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"CleanPage AdBlock Developer","email":"mailto:isavin.dev@gmail.com"}}</script>
   </head>
   <body class="color-bg-default color-fg-default">
     <a class="cp-skip-link" href="#main-content">Skip to main content</a>
@@ -43,8 +46,8 @@
           <span class="Label Label--secondary">v1.0.0</span>
         </a>
         <nav class="cp-nav" aria-label="Primary">
-          <a href="index.html" data-route="overview" class="cp-nav-link">Overview</a>
-          <a href="privacy.html" data-route="privacy" class="cp-nav-link" aria-current="page">Privacy Policy</a>
+          <a href="index.html" data-route="overview" class="cp-nav-link" aria-current="page">Overview</a>
+          <a href="privacy.html" data-route="privacy" class="cp-nav-link">Privacy Policy</a>
           <a href="support.html" data-route="support" class="cp-nav-link">Support</a>
           <a href="terms.html" data-route="terms" class="cp-nav-link">Terms</a>
         </nav>
@@ -79,7 +82,7 @@
 
       <div class="cp-layout">
         <div>
-          <section class="cp-view" data-view="overview" hidden>
+          <section class="cp-view" data-view="overview">
           <div class="flash mb-4">
             <strong>Privacy guarantee:</strong> CleanPage AdBlock never reads, logs, transmits, or sells
             browsing history or page contents. All filter lists are statically bundled inside the extension package.
@@ -232,7 +235,7 @@
             </div>
           </div>
         </section>
-          <section class="cp-view" data-view="privacy">
+          <section class="cp-view" data-view="privacy" hidden>
           <div class="Box">
             <div class="Box-header d-flex flex-justify-between flex-items-center">
               <span class="Box-title">PRIVACY_POLICY.md</span>
@@ -444,8 +447,8 @@
               <h2 class="Box-title">Documentation</h2>
             </div>
             <ul>
-              <li class="Box-row"><a href="index.html" data-route="overview" class="cp-sidebar-link">Overview</a></li>
-              <li class="Box-row"><a href="privacy.html" data-route="privacy" class="cp-sidebar-link" aria-current="page">Privacy Policy</a></li>
+              <li class="Box-row"><a href="index.html" data-route="overview" class="cp-sidebar-link" aria-current="page">Overview</a></li>
+              <li class="Box-row"><a href="privacy.html" data-route="privacy" class="cp-sidebar-link">Privacy Policy</a></li>
               <li class="Box-row"><a href="support.html" data-route="support" class="cp-sidebar-link">Support & Troubleshooting</a></li>
               <li class="Box-row"><a href="terms.html" data-route="terms" class="cp-sidebar-link">Terms of Use</a></li>
               <li class="Box-row">

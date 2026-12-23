@@ -44,8 +44,8 @@ dist/cleanpage-adblock-v1.0.0.zip
 
 ## Шаг 4. Публикация сайта и Privacy Policy на `cleanpage.isavin.dev`
 
-Готовый статический сайт на английском языке лежит в папке `website/` (чистый HTML + CSS, без зависимостей и трекеров).
-После публикации папки `website/` на субдомене `https://cleanpage.isavin.dev` используйте в Developer Dashboard следующие URL:
+Готовый статический сайт на английском языке лежит в папке `docs/` (чистый HTML + CSS, без зависимостей и трекеров).
+В Developer Dashboard используйте следующие URL на `https://cleanpage.isavin.dev`:
 - **Homepage URL:** `https://cleanpage.isavin.dev/`
 - **Privacy Policy URL:** `https://cleanpage.isavin.dev/privacy.html`
 - **Support URL:** `https://cleanpage.isavin.dev/support.html`

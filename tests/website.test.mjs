@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const WEBSITE_DIR = path.resolve(ROOT, "website");
+const WEBSITE_DIR = path.resolve(ROOT, "docs");
 
 const ROUTE_PAGES = [
   { file: "index.html", view: "overview" },
@@ -34,7 +34,8 @@ test("website contains all required Primer files and no leftover variants folder
     "robots.txt",
     "sitemap.xml",
     "humans.txt",
-    "_headers",
+    ".nojekyll",
+    "CNAME",
     ".well-known/security.txt",
     "assets/favicon.svg",
     "assets/favicon-16x16.png",
@@ -59,6 +60,7 @@ test("website contains all required Primer files and no leftover variants folder
   );
   assert.equal(manifest.name, "CleanPage AdBlock");
   assert.equal(Array.isArray(manifest.icons) && manifest.icons.length >= 2, true);
+  assert.equal(fs.readFileSync(path.join(WEBSITE_DIR, "CNAME"), "utf8").trim(), "cleanpage.isavin.dev");
 });
 
 test("website HTML pages are English-only, have no long dashes, and load no external scripts", () => {
@@ -67,17 +69,17 @@ test("website HTML pages are English-only, have no long dashes, and load no exte
     assert.equal(
       /[А-Яа-яЁё]/.test(html),
       false,
-      `Unexpected Cyrillic text found in website/${page}`
+      `Unexpected Cyrillic text found in docs/${page}`
     );
     assert.equal(
       /[–—]/.test(html),
       false,
-      `Found en-dash or em-dash in website/${page}`
+      `Found en-dash or em-dash in docs/${page}`
     );
     assert.equal(
       /<script[^>]+src=["']https?:\/\//i.test(html),
       false,
-      `External script not allowed in website/${page}`
+      `External script not allowed in docs/${page}`
     );
     assert.match(html, /<html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">/);
   }
@@ -122,7 +124,7 @@ test("website internal href/src references resolve to existing files", () => {
       assert.equal(
         fs.existsSync(path.join(WEBSITE_DIR, cleanPath)),
         true,
-        `Broken relative link "${rawTarget}" in website/${page}`
+        `Broken relative link "${rawTarget}" in docs/${page}`
       );
     }
   }

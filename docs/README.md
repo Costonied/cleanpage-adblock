@@ -14,16 +14,12 @@ Self-contained static website built on official `@primer/css` (`dark_dimmed` the
 - **Support URL (for CWS):** `https://cleanpage.isavin.dev/support.html`
 - **Terms of Use:** `https://cleanpage.isavin.dev/terms.html`
 
-## Deployment Instructions (for hosting / deploy agent)
+## GitHub Pages
 
-Serve the contents of this `website/` directory directly as static files (Nginx, Caddy, Cloudflare Pages, S3/CDN, or GitHub Pages).
-
-- Document root: `website/`
-- Index file: `index.html`
-- Custom 404 page: `404.html`
-- HTTPS enabled on `cleanpage.isavin.dev`
-- Includes `favicon.ico`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`, `humans.txt`, Open Graph/Twitter cards, JSON-LD, and `_headers` (for Cloudflare Pages/Netlify; mirror the same CSP and security headers in Nginx/Caddy if self-hosted).
-- No server-side runtime or environment variables required.
+- In **Settings → Pages**, the publishing source is **Deploy from a branch**, `main`, `/docs`.
+- GitHub publishes checked-in files on pushes to `main`. After editing the templates, run `npm run build:website` and commit the regenerated HTML along with the source changes. No custom Actions workflow or server-side runtime is needed.
+- `CNAME` binds `cleanpage.isavin.dev`; its DNS CNAME points directly to `costonied.github.io`. Keep **Enforce HTTPS** enabled.
+- `.nojekyll` serves the static files as-is, including `.well-known/security.txt`. GitHub Pages does not apply custom HTTP security headers from the former reverse proxy.
 
 ## Post-Publication Placeholders
 

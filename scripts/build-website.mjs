@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEBSITE_DIR = path.resolve(__dirname, "../website");
+const WEBSITE_DIR = path.resolve(__dirname, "../docs");
 
 const ROUTES = [
   {
@@ -522,6 +522,11 @@ function renderCommonHeadIcons() {
     <link rel="stylesheet" href="custom.css" />`;
 }
 
+function renderSecurityMeta() {
+  return `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />`;
+}
+
 function renderStructuredData() {
   const schema = {
     "@context": "https://schema.org",
@@ -559,6 +564,7 @@ function renderPage(route) {
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1c2128" />
     <meta name="robots" content="index, follow" />
+    ${renderSecurityMeta()}
     <title>${route.title}</title>
     <meta name="description" content="${route.description}" />
     <link rel="canonical" href="${route.canonical}" />
@@ -613,6 +619,7 @@ function renderNotFoundPage() {
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1c2128" />
     <meta name="robots" content="noindex, nofollow" />
+    ${renderSecurityMeta()}
     <title>404 - CleanPage AdBlock</title>
     ${renderCommonHeadIcons()}
   </head>
@@ -644,5 +651,5 @@ export function buildWebsite() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const count = buildWebsite();
-  console.log(`Built ${count} static GitHub Primer pages into website/`);
+  console.log(`Built ${count} static GitHub Primer pages into docs/`);
 }

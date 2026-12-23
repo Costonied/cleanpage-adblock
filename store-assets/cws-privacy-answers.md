@@ -46,7 +46,7 @@ Required for two core features of an ad blocker: (1) injecting a local cosmetic 
 ## Privacy Policy URL
 Chrome Web Store **обязательно требует публичный URL** политики конфиденциальности, так как расширение использует `host_permissions`.
 
-Готовый статический сайт расширения лежит в папке `website/` (на английском языке, со всеми документами для CWS):
+Готовый статический сайт расширения лежит в папке `docs/` (на английском языке, со всеми документами для CWS):
 - **Homepage URL:** `https://cleanpage.isavin.dev/`
 - **Privacy Policy URL:** `https://cleanpage.isavin.dev/privacy.html`
 - **Support URL:** `https://cleanpage.isavin.dev/support.html`
