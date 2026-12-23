@@ -3,7 +3,32 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, "..");
+const EXT_DIR = path.join(ROOT_DIR, "extension");
 const WEBSITE_DIR = path.resolve(__dirname, "../docs");
+
+export function loadExtensionMetadata() {
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(EXT_DIR, "manifest.json"), "utf8")
+  );
+  const rulesets = manifest.declarative_net_request?.rule_resources || [];
+  const counts = {};
+  let totalRules = 0;
+
+  for (const rs of rulesets) {
+    const rulesPath = path.join(EXT_DIR, rs.path);
+    const rules = JSON.parse(fs.readFileSync(rulesPath, "utf8"));
+    counts[rs.id] = Array.isArray(rules) ? rules.length : 0;
+    totalRules += counts[rs.id];
+  }
+
+  return {
+    version: manifest.version,
+    minChromeVersion: manifest.minimum_chrome_version || "114",
+    counts,
+    totalRules,
+  };
+}
 
 const ROUTES = [
   {
@@ -43,7 +68,7 @@ const ROUTES = [
   },
 ];
 
-function renderHeader(activeRouteId) {
+function renderHeader(activeRouteId, meta) {
   const navLinks = ROUTES.map((route) => {
     const current = route.id === activeRouteId ? ' aria-current="page"' : "";
     return `<a href="${route.file}" data-route="${route.id}" class="cp-nav-link"${current}>${route.label}</a>`;
@@ -54,7 +79,7 @@ function renderHeader(activeRouteId) {
         <a href="index.html" data-route="overview" class="cp-brand">
           <img src="assets/logo-128.png" width="24" height="24" alt="" />
           <span>CleanPage AdBlock</span>
-          <span class="Label Label--secondary">v1.0.0</span>
+          <span class="Label Label--secondary">v${meta.version}</span>
         </a>
         <nav class="cp-nav" aria-label="Primary">
           ${navLinks}
@@ -91,7 +116,7 @@ function renderSubhead() {
       </div>`;
 }
 
-function renderSidebar(activeRouteId) {
+function renderSidebar(activeRouteId, meta) {
   const docLink = (id, file, label) => {
     const current = id === activeRouteId ? ' aria-current="page"' : "";
     return `<li class="Box-row"><a href="${file}" data-route="${id}" class="cp-sidebar-link"${current}>${label}</a></li>`;
@@ -105,7 +130,7 @@ function renderSidebar(activeRouteId) {
             <div class="Box-body f5">
               <div class="d-flex flex-justify-between mb-2">
                 <span class="color-fg-muted">Version</span>
-                <code>1.0.0</code>
+                <code>${meta.version}</code>
               </div>
               <div class="d-flex flex-justify-between mb-2">
                 <span class="color-fg-muted">Manifest</span>
@@ -113,11 +138,11 @@ function renderSidebar(activeRouteId) {
               </div>
               <div class="d-flex flex-justify-between mb-2">
                 <span class="color-fg-muted">Chrome</span>
-                <span>114+</span>
+                <span>${meta.minChromeVersion}+</span>
               </div>
               <div class="d-flex flex-justify-between mb-2">
-                <span class="color-fg-muted">Package size</span>
-                <span>39.4 KB</span>
+                <span class="color-fg-muted">Static rules</span>
+                <code>${meta.totalRules}</code>
               </div>
               <div class="d-flex flex-justify-between mb-2">
                 <span class="color-fg-muted">Languages</span>
@@ -175,7 +200,7 @@ function renderSidebar(activeRouteId) {
         </aside>`;
 }
 
-function renderOverviewView(isActive) {
+function renderOverviewView(isActive, meta) {
   return `<section class="cp-view" data-view="overview"${isActive ? "" : " hidden"}>
           <div class="flash mb-4">
             <strong>Privacy guarantee:</strong> CleanPage AdBlock never reads, logs, transmits, or sells
@@ -184,7 +209,7 @@ function renderOverviewView(isActive) {
 
           <div class="Box mb-4">
             <div class="Box-header d-flex flex-items-center flex-justify-between">
-              <h2 class="Box-title">Bundled Filter Lists (158 static rules)</h2>
+              <h2 class="Box-title">Bundled Filter Lists (${meta.totalRules} static rules)</h2>
               <span class="Label Label--success">Manifest V3 DNR</span>
             </div>
             <ul>
@@ -198,7 +223,7 @@ function renderOverviewView(isActive) {
                     Advertising networks, display banners, pop-unders, and video ad servers.
                   </div>
                 </div>
-                <span class="Counter ml-3">80</span>
+                <span class="Counter ml-3">${meta.counts.ads}</span>
               </li>
               <li class="Box-row d-flex flex-items-center flex-justify-between">
                 <div>
@@ -210,7 +235,7 @@ function renderOverviewView(isActive) {
                     Analytics counters, session replay scripts, and third-party tracking pixels.
                   </div>
                 </div>
-                <span class="Counter ml-3">45</span>
+                <span class="Counter ml-3">${meta.counts.trackers}</span>
               </li>
               <li class="Box-row d-flex flex-items-center flex-justify-between">
                 <div>
@@ -222,7 +247,7 @@ function renderOverviewView(isActive) {
                     Cookie consent managers, push notification prompts, and promotional overlays.
                   </div>
                 </div>
-                <span class="Counter ml-3">15</span>
+                <span class="Counter ml-3">${meta.counts.annoyances}</span>
               </li>
               <li class="Box-row d-flex flex-items-center flex-justify-between">
                 <div>
@@ -234,7 +259,7 @@ function renderOverviewView(isActive) {
                     Third-party social share widgets and cross-site social tracking pixels.
                   </div>
                 </div>
-                <span class="Counter ml-3">18</span>
+                <span class="Counter ml-3">${meta.counts.social}</span>
               </li>
             </ul>
           </div>
@@ -528,14 +553,14 @@ function renderSecurityMeta() {
     <meta name="referrer" content="strict-origin-when-cross-origin" />`;
 }
 
-function renderStructuredData() {
+function renderStructuredData(meta) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "CleanPage AdBlock",
     applicationCategory: "BrowserApplication",
     operatingSystem: "Chrome",
-    softwareVersion: "1.0.0",
+    softwareVersion: meta.version,
     url: "https://cleanpage.isavin.dev/",
     sameAs: "https://github.com/Costonied/cleanpage-adblock",
     description:
@@ -555,8 +580,8 @@ function renderStructuredData() {
   return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
 }
 
-function renderPage(route) {
-  const jsonLd = route.id === "overview" ? `\n    ${renderStructuredData()}` : "";
+function renderPage(route, meta) {
+  const jsonLd = route.id === "overview" ? `\n    ${renderStructuredData(meta)}` : "";
   return `<!DOCTYPE html>
 <html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">
   <head>
@@ -587,20 +612,20 @@ function renderPage(route) {
   </head>
   <body class="color-bg-default color-fg-default">
     <a class="cp-skip-link" href="#main-content">Skip to main content</a>
-    ${renderHeader(route.id)}
+    ${renderHeader(route.id, meta)}
 
     <main id="main-content" class="cp-shell cp-main">
       ${renderSubhead()}
 
       <div class="cp-layout">
         <div>
-          ${renderOverviewView(route.id === "overview")}
+          ${renderOverviewView(route.id === "overview", meta)}
           ${renderPrivacyView(route.id === "privacy")}
           ${renderSupportView(route.id === "support")}
           ${renderTermsView(route.id === "terms")}
         </div>
 
-        ${renderSidebar(route.id)}
+        ${renderSidebar(route.id, meta)}
       </div>
     </main>
 
@@ -611,7 +636,7 @@ function renderPage(route) {
 `;
 }
 
-function renderNotFoundPage() {
+function renderNotFoundPage(meta) {
   return `<!DOCTYPE html>
 <html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">
   <head>
@@ -626,7 +651,7 @@ function renderNotFoundPage() {
   </head>
   <body class="color-bg-default color-fg-default">
     <a class="cp-skip-link" href="#main-content">Skip to main content</a>
-    ${renderHeader("")}
+    ${renderHeader("", meta)}
 
     <main id="main-content" class="cp-shell cp-main">
       <div class="Box p-5 text-center">
@@ -643,10 +668,11 @@ function renderNotFoundPage() {
 }
 
 export function buildWebsite() {
+  const meta = loadExtensionMetadata();
   for (const route of ROUTES) {
-    fs.writeFileSync(path.join(WEBSITE_DIR, route.file), renderPage(route), "utf8");
+    fs.writeFileSync(path.join(WEBSITE_DIR, route.file), renderPage(route, meta), "utf8");
   }
-  fs.writeFileSync(path.join(WEBSITE_DIR, "404.html"), renderNotFoundPage(), "utf8");
+  fs.writeFileSync(path.join(WEBSITE_DIR, "404.html"), renderNotFoundPage(meta), "utf8");
   return ROUTES.length + 1;
 }
 

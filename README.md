@@ -1,7 +1,7 @@
 # CleanPage AdBlock
 
 [![CI](https://github.com/Costonied/cleanpage-adblock/actions/workflows/ci.yml/badge.svg)](https://github.com/Costonied/cleanpage-adblock/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-brightgreen.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.1.0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-CleanPage%20AdBlock-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/joddhdppmoehkliekeoehkgkmellgeei)
 
@@ -20,7 +20,7 @@
 
 ## Возможности
 
-- **Сетевая блокировка (Manifest V3 DNR):** 4 независимых встроенных набора правил (`158` статических правил):
+- **Сетевая блокировка (Manifest V3 DNR):** 4 независимых встроенных набора правил (`1071` статических правил):
   - `ads` - рекламные сети, баннеры, попандеры и видеореклама
   - `trackers` - веб-аналитика, запись сессий и трекинговые пиксели
   - `social` - сторонние виджеты и трекеры соцсетей (опционально)
@@ -42,6 +42,8 @@
 ## Структура проекта
 
 - `extension/` - исходный код Chrome-расширения (готов к загрузке через `Load unpacked`)
+- `data/filter-sources/` - исходные списки доменов, исключений (`protected-domains.txt`) и косметических селекторов
+- `scripts/build-rules.mjs` - детерминированный генератор статических правил DNR и синхронизатор косметических фильтров
 - `scripts/validate-extension.mjs` - валидатор манифеста, правил DNR, локализаций и политик CWS
 - `scripts/build-zip.mjs` - сборка чистого архива в `dist/` для Chrome Web Store
 - `scripts/generate-assets.mjs` - генерация иконок и графики для Chrome Web Store
@@ -56,6 +58,9 @@
 Требуется Node.js 20+ (внешних npm-зависимостей нет).
 
 ```bash
+# Пересборка статических правил DNR и косметических селекторов из data/filter-sources/
+npm run build:rules
+
 # Валидация манифеста, DNR-правил и запуск всех тестов
 npm run check
 

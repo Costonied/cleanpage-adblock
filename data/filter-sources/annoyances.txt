@@ -1,0 +1,208 @@
+# CleanPage AdBlock - Cookie Consent Managers, Push Prompts & Marketing Overlays
+# Default domainType in annoyances.json is "thirdParty".
+
+# --- Cookie Consent Management Platforms (CMPs) ---
+# OneTrust / CookiePro
+cdn.cookielaw.org
+cdn-ukwest.onetrust.com
+cdn-apac.onetrust.com
+geolocation.onetrust.com
+optanon.blob.core.windows.net
+cookiepro.com
+
+# Cookiebot
+consent.cookiebot.com
+consentcdn.cookiebot.com
+consent.cookiebot.eu
+imgsct.cookiebot.com
+
+# TrustArc / TrustE
+consent.trustarc.com
+consent-pref.trustarc.com
+choices.trustarc.com
+choices.truste.com
+
+# Quantcast Choice
+quantcast.mgr.consensu.org
+cmp.quantcast.com
+
+# Didomi
+sdk.privacy-center.org
+privacy-center.org
+
+# Osano
+cmp.osano.com
+tattle.api.osano.com
+
+# Sourcepoint
+cdn.privacy-mgmt.com
+mms.sp-prod.net
+ccpa.sp-prod.net
+wrapper-api.sp-prod.net
+
+# CookieYes
+cdn-cookieyes.com
+
+# Usercentrics
+app.usercentrics.eu
+privacy-proxy.usercentrics.eu
+api.usercentrics.eu
+aggregator.service.usercentrics.eu
+web.cmp.usercentrics.eu
+v1.api.service.cmp.usercentrics.eu
+
+# Complianz
+complianz.io
+
+# Termly
+app.termly.io
+
+# Iubenda
+cdn.iubenda.com
+cs.iubenda.com
+hits-i.iubenda.com
+
+# Axeptio
+static.axept.io
+client.axept.io
+api.axept.io
+
+# Commanders Act / TrustCommander
+cdn.trustcommander.net
+privacy.trustcommander.net
+
+# CookieFirst
+consent.cookiefirst.com
+edge.cookiefirst.com
+
+# CookieScript
+cdn.cookie-script.com
+geo.cookie-script.com
+
+# CookieHub
+cookiehub.net
+cdn.cookiehub.eu
+
+# Civic Cookie Control
+cc.cdn.civiccomputing.com
+
+# ConsentManager
+cdn.consentmanager.net
+delivery.consentmanager.net
+
+# Ketch / Transcend / Sibbo / Sirdata / UniConsent / Faktor / LiveRamp CMP
+global.ketchcdn.com
+transcend-cdn.com
+cmp.sibboventures.com
+consentframework.com
+cmp.uniconsent.com
+cmp.inmobi.com
+cmp.faktor.io
+privacymanager.io
+cmp.liveramp.com
+consent.io
+cdn.cookielaw.co
+cookieinformation.com
+cookie-information.com
+cdn.cassiecloud.com
+secureprivacy.ai
+clym-sdk.net
+privacy.clym.io
+cookie-consent.app.forge.com
+fundingchoicesmessages.google.com
+tarteaucitron.io
+klaro.org
+cdn.kiprotect.com
+borlabs.io
+cookieyes.com
+ensighten.com/privacy/
+ogury.com
+consent-manager-events.ogury.io
+presage.io
+sf-consent.com
+cookiecontrol.net
+cookie-bar.eu
+
+# --- Web Push Notification Prompts & Services ---
+onesignal.com
+pushwoosh.com
+gravitec.net
+sendpulse.com/js/push/
+webpushs.com
+webpushr.com
+pushengage.com
+pushalert.co
+aimtell.com
+izooto.com
+subscribers.com
+truepush.com
+pushnami.com
+pushpad.xyz
+batch.com
+cleverpush.com
+jeeng.com
+wonderpush.com
+push.world
+pushcrew.com
+foxpush.com
+pushly.com
+p-n.io
+pushpushgo.com
+web-sdk.urbanairship.com
+aswpsdkus.com
+pushassist.com
+feedify.net
+notix.io
+notixio.com
+pushprofit.net
+pushwelcome.com
+sendpulse.com/push/
+
+# --- Marketing Popups, Exit-Intent & Lead-Capture Overlays ---
+optinmonster.com
+omappapi.com
+optmnstr.com
+sumome.com
+sumo.com
+privy.com
+hellobar.com
+sleeknote.com
+wisepops.com
+wisepops.net
+optimonk.com
+justuno.com
+jst.ai
+poptin.com
+popt.in
+wunderkind.co
+wknd.ai
+bounceexchange.com
+bouncex.net
+mailmunch.co
+convertflow.com
+convertflow.co
+popupsmart.com
+getsitecontrol.com
+picreel.com
+assets.pcrl.co
+yieldify.com
+useproof.com
+fomo.com
+beeketing.com
+wheelio-app.com
+exitbee.com
+barilliance.com
+listrakbi.com
+attentivemobile.com
+attn.tv
+postscript.io
+yotpo.com/sms/
+amped.io
+digioh.com
+lightboxcdn.com
+claspo.io
+popmechanic.ru
+leadback.ru
+callbackhunter.com
+envybox.io
+venyoo.ru

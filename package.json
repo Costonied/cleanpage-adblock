@@ -1,12 +1,13 @@
 {
   "name": "cleanpage-adblock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "CleanPage AdBlock - privacy-first Chrome Manifest V3 ad and tracker blocker",
   "type": "module",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "validate": "node scripts/validate-extension.mjs",
+    "build:rules": "node scripts/build-rules.mjs",
     "build": "node scripts/build-zip.mjs",
     "build:website": "node scripts/build-website.mjs",
     "check": "npm run validate && npm test"

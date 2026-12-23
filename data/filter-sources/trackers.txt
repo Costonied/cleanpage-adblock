@@ -1,0 +1,311 @@
+# CleanPage AdBlock - Analytics, Telemetry, Session Replay & Tracking Pixels
+# Format: <domain-or-path> [thirdParty] [types=...]
+
+# --- Google / Microsoft / Major Cloud Analytics ---
+google-analytics.com
+googletagmanager.com
+analytics.google.com
+stats.wp.com
+pixel.wp.com
+bat.bing.com
+bat.r.msn.com
+c.bing.com
+c.msn.com
+clarity.ms
+browser.events.data.microsoft.com
+vortex.data.microsoft.com
+telemetry.microsoft.com
+dc.services.visualstudio.com thirdParty
+appcenter.ms thirdParty
+analytics.yahoo.com
+geo.yahoo.com
+udc.yahoo.com
+unagi.amazon.com thirdParty
+fls-na.amazon.com thirdParty
+fls-eu.amazon.com thirdParty
+fls-fe.amazon.com thirdParty
+aan.amazon.com thirdParty
+
+# --- RU / CIS Analytics, Counters & Marketing Attribution ---
+mc.yandex.ru
+mc.yandex.com
+mc.yandex.by
+mc.yandex.kz
+mc.yandex.ua
+mc.yandex.uz
+mc.yandex.md
+mc.yandex.com.tr
+mc.webvisor.org
+mc.webvisor.com
+metrika.yandex.ru thirdParty
+informer.yandex.ru
+top-fwz1.mail.ru
+top.mail.ru thirdParty
+counter.yadro.ru
+www.tns-counter.ru
+counter.rambler.ru
+top100.rambler.ru thirdParty
+kraken.rambler.ru
+st.top100.ru
+rating.mail.ru thirdParty
+analytics.vk.com
+stats.vk-portal.net
+spylog.com
+openstat.net
+openstat.ru
+hotlog.ru
+gemius.pl thirdParty
+mediascope.net thirdParty
+calltouch.ru thirdParty
+calltouch.net
+roistat.com thirdParty
+comagic.ru thirdParty
+uiscom.ru thirdParty
+calltracking.ru thirdParty
+mindbox.ru thirdParty
+flocktory.com thirdParty
+retailrocket.ru thirdParty
+retailrocket.net
+rees46.com thirdParty
+convead.io thirdParty
+exponea.com thirdParty
+bloomreach.com thirdParty
+sbermarketing.ru thirdParty
+amberdata.ru
+dmpkit.com
+aidata.io
+aidata.me
+uxfeedback.ru thirdParty
+sendsay.ru thirdParty
+
+# --- Session Replay, Heatmaps & UX Recording ---
+hotjar.com thirdParty
+hotjar.io
+fullstory.com thirdParty
+logrocket.com thirdParty
+cdn.logrocket.io
+r.lr-ingest.com
+lr-ingest.io
+lr-in.com
+crazyegg.com thirdParty
+mouseflow.com thirdParty
+luckyorange.com thirdParty
+luckyorange.net
+smartlook.com thirdParty
+inspectlet.com thirdParty
+sessioncam.com
+clicktale.net
+contentsquare.net
+quantummetric.com thirdParty
+glassboxdigital.io
+glassboxcdn.com
+decibelinsight.net
+ptengine.com thirdParty
+ptengine.jp
+vwo.com thirdParty
+visualwebsiteoptimizer.com
+heatmap.it
+mouse-stats.com
+mousestats.com
+userreplay.net
+heap.io thirdParty
+heapanalytics.com
+pendo.io thirdParty
+walkme.com thirdParty
+appcues.com thirdParty
+chameleon.io thirdParty
+userpilot.io thirdParty
+sprig.com thirdParty
+survicate.com thirdParty
+qualaroo.com thirdParty
+usabilla.com thirdParty
+medallia.com thirdParty
+kampyle.com
+foresee.com
+opinionlab.com
+iperceptions.com
+
+# --- Product Analytics, Event Pipelines & Tag Managers ---
+mixpanel.com thirdParty
+mxpnl.com
+amplitude.com thirdParty
+segment.io
+segment.com thirdParty
+rudderlabs.com
+kissmetrics.com thirdParty
+kissmetrics.io
+woopra.com thirdParty
+posthog.com thirdParty
+snowplowanalytics.com thirdParty
+matomo.cloud thirdParty
+piwik.pro thirdParty
+plausible.io thirdParty
+fathom.com thirdParty
+cdn.usefathom.com
+simpleanalytics.com thirdParty
+umami.is thirdParty
+clicky.com thirdParty
+static.getclicky.com
+in.getclicky.com
+statcounter.com thirdParty
+histats.com
+amung.us
+gosquared.com thirdParty
+gauges.com thirdParty
+gaug.es
+chartbeat.com thirdParty
+chartbeat.net
+parsely.com thirdParty
+sail-horizon.com
+sailthru.com thirdParty
+tiqcdn.com
+tealiumiq.com
+ensighten.com thirdParty
+adobedtm.com
+omtrdc.net
+2o7.net
+everesttech.net
+demdex.net
+adobedc.net
+tagcommander.com
+commandersact.com thirdParty
+signal.co thirdParty
+btstatic.com
+brighttag.com
+s.thebrighttag.com
+newrelic.com thirdParty
+nr-data.net
+dynatrace.com thirdParty
+appdynamics.com thirdParty
+speedcurve.com thirdParty
+mpulse.net
+go-mpulse.net
+pingdom.net thirdParty
+loggly.com thirdParty
+
+# --- A/B Testing & Feature Experimentation ---
+optimizely.com thirdParty
+abtasty.com thirdParty
+kameleoon.eu
+kameleoon.com thirdParty
+convert.com thirdParty
+convertexperiments.com
+monetate.net
+evergage.com
+cdn.evgnet.com
+dynamicyield.com thirdParty
+qbit.io
+qubit.com thirdParty
+static.goqubit.com
+maxymiser.net
+sitespect.com thirdParty
+events.launchdarkly.com
+events.split.io
+events.statsigapi.net
+
+# --- Attribution, Mobile Measurement & Cross-Device DMPs ---
+scorecardresearch.com
+quantserve.com
+krxd.net
+bluekai.com
+rlcdn.com
+crwdcntrl.net
+tapad.com
+exelator.com
+agkn.com
+addthisedge.com
+ml314.com
+intentiq.com
+branch.io thirdParty
+app.link thirdParty
+appsflyer.com thirdParty
+adjust.com thirdParty
+kochava.com thirdParty
+singular.net thirdParty
+tenjin.io
+tenjin.com thirdParty
+attributionapp.com
+bizible.com
+marketo.net
+mktoresp.com
+pardot.com thirdParty
+hs-analytics.net
+hs-banner.com
+hs-scripts.com
+hsadspixel.net
+track.hubspot.com
+eloqua.com thirdParty
+en25.com
+klaviyo.com thirdParty
+braze.com thirdParty
+sdk.fra-01.braze.eu
+iterable.com thirdParty
+customer.io thirdParty
+drip.com thirdParty
+getdrip.com
+activecampaign.com thirdParty
+trackcmp.net
+prism.app-us1.com
+mailchimp.com/track/ thirdParty
+chimpstatic.com
+list-manage.com/track/ thirdParty
+omnisend.com thirdParty
+omnisnippet1.com
+dotdigital.com thirdParty
+trackedlink.net
+salesforceiq.com
+exacttarget.com
+igodigital.com
+everestjs.net
+6sc.co
+clearbit.com thirdParty
+clearbitscripts.com
+demandbase.com thirdParty
+zoominfo.com thirdParty
+albacross.com thirdParty
+leadfeeder.com thirdParty
+lfeeder.com
+snitcher.com thirdParty
+r2b2.cz
+narrative.io
+permutive.com thirdParty
+permutive.app
+zeotap.com thirdParty
+liveramp.com thirdParty
+fpjs.io
+fpcdn.io
+openfpcdn.io
+bluecava.com
+drawbridge.com
+crosspixel.net
+pixel.rubiconproject.com/tap.php thirdParty
+ib.mookie1.com
+pixel.advertising.com
+p.adsymptotic.com
+sync.search.spotxchange.com
+quantcount.com
+imrworldwide.com
+nielsen.com thirdParty
+exelate.com
+w55c.net
+mathtag.com/event/ thirdParty
+everestads.net
+doublepimp.com
+adscale.com
+nexac.com
+datalogix.com
+nexage.com
+mookie1.net
+narrative.com thirdParty
+audigent.com
+a.ad.gt
+segs.btrll.com
+acuityplatform.com
+ads.stickyadstv.com/user-registering thirdParty
+sojern.com thirdParty
+dstillery.com thirdParty
+media6degrees.com
+m6d.com
+adadvisor.net
+tns-counter.net
+metrica.yandex.ru thirdParty

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { loadExtensionMetadata } from "../scripts/build-website.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -141,4 +142,18 @@ test("legacy docs/privacy-policy.html redirects cleanly to privacy.html", () => 
   assert.match(html, /<meta\s+http-equiv="refresh"\s+content="0;\s*url=privacy\.html"/i);
   assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/cleanpage\.isavin\.dev\/privacy\.html"/i);
   assert.match(html, /<a\s+href="privacy\.html">/i);
+});
+
+test("website HTML stays synchronized with manifest version and static rule counts", () => {
+  const meta = loadExtensionMetadata();
+  const indexHtml = fs.readFileSync(path.join(WEBSITE_DIR, "index.html"), "utf8");
+
+  assert.match(indexHtml, new RegExp(`>v${meta.version.replace(/\./g, "\\.")}<`));
+  assert.match(indexHtml, new RegExp(`<code>${meta.version.replace(/\./g, "\\.")}</code>`));
+  assert.match(indexHtml, new RegExp(`"softwareVersion":"${meta.version.replace(/\./g, "\\.")}"`));
+  assert.match(indexHtml, new RegExp(`Bundled Filter Lists \\(${meta.totalRules} static rules\\)`));
+  assert.match(indexHtml, new RegExp(`<span class="Counter ml-3">${meta.counts.ads}</span>`));
+  assert.match(indexHtml, new RegExp(`<span class="Counter ml-3">${meta.counts.trackers}</span>`));
+  assert.match(indexHtml, new RegExp(`<span class="Counter ml-3">${meta.counts.annoyances}</span>`));
+  assert.match(indexHtml, new RegExp(`<span class="Counter ml-3">${meta.counts.social}</span>`));
 });

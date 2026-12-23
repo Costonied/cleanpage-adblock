@@ -1,0 +1,111 @@
+# CleanPage AdBlock - Third-Party Social Widgets & Tracking Pixels
+# All rules in social.json are strictly enforced as domainType: "thirdParty"
+# so social networks themselves remain 100% functional when visited directly.
+
+# --- Meta / Facebook / Instagram ---
+connect.facebook.net
+facebook.com/tr
+facebook.com/plugins/
+facebook.com/v2.0/plugins/
+facebook.com/signals/
+graph.facebook.com/logging_client_events
+pixel.facebook.com
+an.facebook.com
+instagram.com/embed.js
+platform.instagram.com
+
+# --- X / Twitter ---
+static.ads-twitter.com
+analytics.twitter.com
+t.co/i/adsct
+platform.twitter.com/widgets.js
+syndication.twitter.com
+platform.x.com
+
+# --- LinkedIn ---
+px.ads.linkedin.com
+snap.licdn.com
+platform.linkedin.com/in.js
+platform.linkedin.com/badges/
+www.linkedin.com/px/
+
+# --- TikTok ---
+analytics.tiktok.com
+analytics-sg.tiktok.com
+business-api.tiktok.com
+log-va.tiktokv.com
+mon.tiktokv.com
+tiktok.com/embed.js
+
+# --- Pinterest ---
+ct.pinterest.com
+s.pinimg.com/ct/
+assets.pinterest.com/js/pinit
+widgets.pinterest.com
+log.pinterest.com
+trk.pinterest.com
+
+# --- Snapchat ---
+sc-static.net/scevent
+tr.snapchat.com
+tr6.snapchat.com
+sdk.snapkit.com
+
+# --- Reddit ---
+alb.reddit.com
+embed.reddit.com
+
+# --- VK / OK / RU Social Widgets & Pixels ---
+vk.com/rtrg
+vk.com/js/api/openapi.js
+vk.com/js/api/share.js
+vk.com/widget_like.php
+vk.com/widget_comments.php
+vk.com/widget_community.php
+vk.com/widget_subscribe.php
+vk.com/widget_post.php
+connect.ok.ru/connect.js
+ok.ru/dk?st.cmd=Widget
+ok.ru/mapi
+yastatic.net/share2/
+yastatic.net/share/
+telegram.org/js/telegram-widget.js
+comments.app/js/widget.js
+zen.yandex.ru/widget-loader
+dzen.ru/widget-loader
+
+# --- Share Buttons & Social Toolbars ---
+addthis.com
+sharethis.com
+addtoany.com
+shareaholic.com
+shareaholic.net
+po.st
+pluso.ru
+uptolike.com
+usocial.pro
+social-likes.js.org
+likely.js.org
+b.hatena.ne.jp/js/bookmark_button.js
+widgets.getpocket.com
+platform.stumbleupon.com
+badge.stumbleupon.com
+apis.google.com/js/plusone.js
+
+# --- Other Social Pixels & Embedded Trackers ---
+q.quora.com
+quora.com/_/ad/
+a.quora.com
+referrer.disqus.com
+tempest.services.disqus.com
+px.t.co
+platform.tumblr.com
+assets.tumblr.com/analytics.html
+px.srvcs.tumblr.com
+embedly.com
+platform.vine.co
+widgets.wp.com/likes/
+public-api.wordpress.com/wp-admin/rest-proxy/
+buffer.com/js/button.js
+static.buffer.com/js/button.js
+xing-share.com

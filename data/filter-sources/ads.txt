@@ -1,0 +1,543 @@
+# CleanPage AdBlock - Advertising Networks, SSPs, DSPs & Ad Exchanges
+# Format: <domain-or-path> [thirdParty] [types=...]
+
+# --- Google / Alphabet Ad Stack ---
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+adservice.google.com
+adservice.google.ru
+adservice.google.de
+adservice.google.fr
+adservice.google.co.uk
+adservice.google.ca
+adservice.google.com.au
+adservice.google.com.ua
+adservice.google.kz
+adservice.google.by
+adservice.google.pl
+adservice.google.es
+adservice.google.it
+adservice.google.nl
+adservice.google.com.br
+adservice.google.co.jp
+2mdn.net
+admeld.com
+admob.com
+imasdk.googleapis.com thirdParty
+
+# --- Yandex Advertising Network (RSYA / AdFox / Direct) ---
+an.yandex.ru
+an.yandex.com
+an.yandex.by
+an.yandex.kz
+an.yandex.uz
+an.yandex.com.tr
+yabs.yandex.ru
+yabs.yandex.com
+yabs.yandex.by
+yabs.yandex.kz
+bs.yandex.ru
+bs.yandex.com
+awaps.yandex.ru
+awaps.yandex.net
+ads.adfox.ru
+banners.adfox.ru
+adfox.ru thirdParty
+yandexadexchange.net
+matchid.adfox.yandex.ru
+ssp.yandex.ru
+adsdk.yandex.ru
+adv.yandex.ru
+
+# --- VK / Mail.ru / MyTarget / Rambler / RU & CIS Ad Networks ---
+ad.mail.ru
+r.mradx.net
+target.my.com
+ads.vk.com
+ad.vk.com
+ads.my.com
+rs.mail.ru
+radar.imgsmail.ru
+dsp.rambler.ru
+ad.rambler.ru
+ssp.rambler.ru
+ads.rambler.ru
+adriver.ru thirdParty
+begun.ru thirdParty
+directadvert.ru thirdParty
+marketgid.com thirdParty
+mgid.com thirdParty
+lentainform.com thirdParty
+smi2.ru thirdParty
+smi2.net
+relap.io thirdParty
+teasernet.com thirdParty
+redtram.com thirdParty
+bodyclick.net thirdParty
+bodyclick.ru thirdParty
+visitweb.com thirdParty
+kadam.net thirdParty
+kadam.ru thirdParty
+oblivki.biz thirdParty
+gnezdo.ru thirdParty
+adlabs.ru thirdParty
+adlabsmedia.com
+mediavenus.com thirdParty
+traforet.com thirdParty
+rtbsystem.com
+soloway.ru thirdParty
+adriver.net
+luxup.ru thirdParty
+luxupcdna.com
+advmaker.net
+advmaker.ru
+mixmarket.biz thirdParty
+tizerlady.ru
+tizerclik.ru
+actionpay.net thirdParty
+admitad.com thirdParty
+cityads.com thirdParty
+cpaexchange.ru thirdParty
+digitaltarget.ru
+buzzoola.com thirdParty
+seedr.com thirdParty
+nativeroll.tv thirdParty
+betweenx.com
+betweendigital.com
+hybrid.ai thirdParty
+getintent.com thirdParty
+adhigh.net
+rutarget.ru thirdParty
+segmento.ru thirdParty
+audtd.com
+mediatoday.ru thirdParty
+gismeteo.st/ad/ thirdParty
+alcmpn.com
+sape.ru thirdParty
+adv.rbc.ru
+banners.rbc.ru
+banner.kiev.ua
+admixer.net
+admixer.ua
+holder.com.ua thirdParty
+recreativ.ru thirdParty
+adskeeper.co.uk
+adskeeper.com
+idealmedia.io thirdParty
+
+# --- Major International Ad Exchanges, SSPs & Header Bidding ---
+adnxs.com
+pubmatic.com thirdParty
+rubiconproject.com thirdParty
+magnite.com thirdParty
+openx.net
+casalemedia.com
+indexww.com
+amazon-adsystem.com
+media.net thirdParty
+criteo.com thirdParty
+criteo.net
+adroll.com thirdParty
+adsrvr.org
+bidswitch.net
+sharethrough.com thirdParty
+smartadserver.com thirdParty
+equativ.com thirdParty
+sascdn.com
+3lift.com
+33across.com thirdParty
+gumgum.com thirdParty
+teads.tv thirdParty
+yieldmo.com thirdParty
+sovrn.com thirdParty
+lijit.com
+contextweb.com
+turn.com
+adform.net
+advertising.com
+serving-sys.com
+spotxchange.com
+spotx.tv
+springserve.com
+kargo.com thirdParty
+smaato.net
+sonobi.com thirdParty
+rhythmone.com thirdParty
+1rx.io
+unrulymedia.com thirdParty
+improvedigital.com thirdParty
+360yield.com
+adition.com thirdParty
+adscale.de
+stroeerdigitalgroup.de
+yieldlab.net
+emxdgt.com
+undertone.com thirdParty
+districtm.io
+conversantmedia.com
+dotomi.com
+mediaplex.com
+fastclick.net
+valueclick.com
+tribalfusion.com
+exponential.com
+flashtalking.com
+sizmek.com
+eyeota.net
+adtech.de
+adtechus.com
+adtechjp.com
+oneadserver.com
+adswizz.com
+tritondigital.com thirdParty
+freewheel.tv
+fwmrm.net
+innovid.com thirdParty
+extremereach.io
+rtbhouse.com thirdParty
+creativecdn.com
+quantcast.com thirdParty
+ads.yahoo.com
+adserver.yahoo.com
+advertising.yahoo.com
+gemini.yahoo.com
+ybp.yahoo.com
+yieldmanager.com
+rightmedia.com
+oath.com thirdParty
+verizonmedia.com thirdParty
+ads.msn.com
+adnxs-simple.com
+appnexus.com thirdParty
+prebid.org thirdParty
+openrtb.io
+bidr.io
+adsymptotic.com
+pippio.com
+id5-sync.com
+liadm.com
+vdo.ai thirdParty
+anymind360.com thirdParty
+ad-generation.jp
+geniee.jp
+genieessp.jp
+fluct.jp
+microad.jp
+microad.net
+im-apps.net
+nend.net
+i-mobile.co.jp
+adingo.jp
+gmossp-sp.jp
+adstir.com
+ladsp.com
+bypass.jp
+fout.jp
+kauli.net
+amoad.com
+adingo.jp.eimg.jp
+criteo.eu
+adition.net
+smartclip.net
+smartclip.de
+plista.com thirdParty
+ligatus.com
+stroeer.de thirdParty
+adspirit.de
+adcell.de
+zanox.com
+awin1.com thirdParty
+dwin1.com
+dwin2.com
+tradedoubler.com thirdParty
+webgains.com thirdParty
+rakutenadvertising.com thirdParty
+linksynergy.com
+shareasale.com thirdParty
+impactradius-event.com
+ojrq.net
+tkqlhce.com
+dpbolvw.net
+jdoqocy.com
+kqzyfj.com
+anrdoezrs.net
+awltovhc.com
+tqlkg.com
+lduhtrp.net
+ftjcfx.com
+emjcd.com
+afcyhf.com
+partnerize.com thirdParty
+prf.hn
+skimlinks.com thirdParty
+skimresources.com
+viglink.com
+sovrn.co
+
+# --- Native Ads, Content Recommendation & Publisher Monetization ---
+taboola.com thirdParty
+outbrain.com thirdParty
+zemanta.com thirdParty
+revcontent.com thirdParty
+nativo.com thirdParty
+ntv.io
+connatix.com thirdParty
+dianomi.com thirdParty
+zergnet.com thirdParty
+content.ad
+api.content-ad.net
+adblade.com
+lockerdome.com thirdParty
+triplelift.com thirdParty
+kiosked.com thirdParty
+buysellads.com thirdParty
+cdn4.buysellads.net
+carbonads.com thirdParty
+carbonads.net
+mediavine.com thirdParty
+adthrive.com thirdParty
+raptive.com thirdParty
+cafemedia.com thirdParty
+ezoic.net
+ezojs.com
+ezodn.com
+freestar.com thirdParty
+pub.network
+playwire.com thirdParty
+intergient.com
+snigelweb.com
+setupad.com thirdParty
+nitropay.com thirdParty
+monumetric.com thirdParty
+publift.com thirdParty
+shemedia.com thirdParty
+ad.gt
+adthrive.net
+infolinks.com thirdParty
+chitika.net
+kontera.com
+vibrantmedia.com
+intellitxt.com
+primis.tech
+ex.co thirdParty
+playbuzz.com thirdParty
+jwpltx.com
+anyclip.com thirdParty
+vidazoo.com
+minutemedia.com thirdParty
+aniview.com
+brid.tv thirdParty
+cedato.com
+unibots.in
+adpushup.com thirdParty
+adrecover.com
+admiral.com thirdParty
+getadmiral.com
+functionalclam.com
+btloader.com
+blockthrough.com thirdParty
+
+# --- Ad Verification, Viewability & Brand Safety Scripts ---
+moatads.com
+doubleverify.com
+adsafeprotected.com
+iasds01.com
+adlightning.com
+confit.io
+confiant-integrations.net
+geoedge.be
+humansecurity.com thirdParty
+whiteops.com
+pixalate.com
+adrta.com
+adscore.com
+
+# --- Mobile / In-App / Cross-Platform Ad SDKs ---
+adcolony.com thirdParty
+applovin.com thirdParty
+unityads.unity3d.com
+vungle.com thirdParty
+ironsrc.com
+is.com thirdParty
+supersonicads.com
+chartboost.com thirdParty
+inmobi.com thirdParty
+mopub.com
+fyber.com thirdParty
+inner-active.mobi
+startappservice.com
+startappexchange.com
+tapjoy.com thirdParty
+ws.tapjoyads.com
+flurry.com thirdParty
+millennialmedia.com
+mobfox.com
+airpush.com
+leadbolt.net
+tapdaq.com
+liftoff.io thirdParty
+moloco.com thirdParty
+mintegral.com thirdParty
+rayjump.com
+pangle-global.com
+pangleglobal.com
+bytedance.com/ad/ thirdParty
+ad.xiaomi.com
+ads.tiktok.com thirdParty
+ads-sg.tiktok.com
+ads-api.tiktok.com
+ads.pinterest.com thirdParty
+ads.reddit.com thirdParty
+ads.twitter.com thirdParty
+ads-api.twitter.com
+ads.linkedin.com thirdParty
+ads.snapchat.com thirdParty
+ads.spotify.com thirdParty
+ads.twitch.tv thirdParty
+
+# --- Pop-Unders, Aggressive & Redirect Ad Networks ---
+popads.net
+popcash.net
+propellerads.com thirdParty
+propellerclick.com
+propellerpops.com
+onclkds.com
+deloplen.com
+pushame.com
+exoclick.com thirdParty
+exosrv.com
+realsrv.com
+juicyads.com thirdParty
+jads.co
+trafficjunky.net
+trafficstars.com thirdParty
+tsyndicate.com
+trafficfactory.biz
+ero-advertising.com
+plugrush.com
+exdynsrv.com
+adsterra.com thirdParty
+adsterratools.com
+highperformanceformat.com
+topcreativeformat.com
+profitabledisplaynetwork.com
+profitablegatecpm.com
+hilltopads.net
+hilltopads.com
+clickadu.com thirdParty
+adcash.com thirdParty
+acscdn.com
+acint.net
+admaven.com thirdParty
+popunder.net
+popundertotal.com
+zeroredirect1.com
+zeropark.com thirdParty
+galaksion.com thirdParty
+evadav.com thirdParty
+richads.com thirdParty
+richpush.co
+rollerads.com thirdParty
+monetag.com thirdParty
+alwingulla.com
+adf.ly thirdParty
+bc.vc thirdParty
+ouo.io thirdParty
+shrinkme.io thirdParty
+linkvertise.com thirdParty
+bidvertiser.com thirdParty
+revenuehits.com
+clicksor.com
+chitika.com
+adblade.net
+yldbt.com
+yieldlove.com
+yieldlove-ad-serving.net
+admixer.co.kr
+adnuntius.com
+adtarget.com.tr
+adtarget.io
+adtrue.com
+adversal.com
+adxpansion.com
+adtelligent.com
+vertamedia.com
+lkqd.net
+beachfront.com
+bfmio.com
+rhythmone.net
+telaria.com
+tremorhub.com
+videohub.tv
+brightroll.com
+btrll.com
+adap.tv
+liverail.com
+stickyadstv.com
+vidible.tv
+aolcdn.com/ads/ thirdParty
+atdmt.com
+mookie1.com
+mathtag.com
+mediamath.com thirdParty
+rfihub.com
+rfihub.net
+207.net
+chango.com
+simpli.fi thirdParty
+stackadapt.com thirdParty
+adroll.io
+steelhousemedia.com
+mountain.com thirdParty
+nextroll.com thirdParty
+choozle.com thirdParty
+basis.net
+centro.net thirdParty
+sitescout.com
+admedo.com
+zemanta.net
+outbrainimg.com
+taboolasyndication.com
+adrecover.io
+bidtellect.com
+bttrack.com
+admantx.com
+grapeshot.co.uk
+smartadserver.net
+revjet.com
+flipp.com thirdParty
+wishabi.com
+criteo.co.jp
+criteo.ru
+adform.com thirdParty
+adzerk.net
+kevel.co thirdParty
+doubleclick.com
+adservice.google.co.in
+adservice.google.com.mx
+adservice.google.com.tr
+adservice.google.se
+adservice.google.ch
+adservice.google.be
+adservice.google.at
+adservice.google.cz
+adservice.google.ro
+adservice.google.gr
+adservice.google.pt
+adservice.google.dk
+adservice.google.no
+adservice.google.fi
+adservice.google.ie
+adservice.google.co.nz
+adservice.google.com.sg
+adservice.google.com.hk
+adservice.google.com.tw
+adservice.google.co.kr
+adservice.google.com.ar
+adservice.google.cl
+adservice.google.com.co
+adservice.google.co.za
+adservice.google.co.il
+adservice.google.ae
+adservice.google.com.sa

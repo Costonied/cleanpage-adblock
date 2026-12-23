@@ -1,10 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CATEGORY_CONFIG,
+  DEFAULT_CONTENT_JS_PATH,
+  DEFAULT_COSMETIC_CSS_PATH,
+  DEFAULT_SOURCES_DIR,
+  extractTargetFromUrlFilter,
+  findProtectedConflict,
+  parseProtectedDomains,
+  renderCosmeticCss,
+  syncContentJsWithSelectors,
+  validateCosmeticSelectorsConfig,
+} from "./build-rules.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const EXT_DIR = path.join(ROOT, "extension");
+
+export const MAX_NUMBER_OF_STATIC_RULES = 30000;
+export const MAX_NUMBER_OF_STATIC_RULESETS = 100;
+export const MAX_NUMBER_OF_ENABLED_STATIC_RULESETS = 50;
 
 const VALID_RESOURCE_TYPES = new Set([
   "main_frame",
@@ -77,13 +93,43 @@ export function validateExtension() {
     }
   }
 
+  // Load protected domains for rule safety checks
+  const protectedPath = path.join(DEFAULT_SOURCES_DIR, "protected-domains.txt");
+  let protectedEntries = [];
+  if (fs.existsSync(protectedPath)) {
+    try {
+      protectedEntries = parseProtectedDomains(
+        fs.readFileSync(protectedPath, "utf8")
+      );
+    } catch (err) {
+      errors.push(`Failed to parse protected-domains.txt: ${err.message}`);
+    }
+  } else {
+    errors.push("Missing data/filter-sources/protected-domains.txt");
+  }
+
   // Check DNR static rulesets
   const rulesets = manifest.declarative_net_request?.rule_resources || [];
   if (rulesets.length === 0) {
     errors.push("No declarative_net_request.rule_resources defined");
   }
+  if (rulesets.length > MAX_NUMBER_OF_STATIC_RULESETS) {
+    errors.push(
+      `Static rulesets count (${rulesets.length}) exceeds Chrome DNR limit (${MAX_NUMBER_OF_STATIC_RULESETS})`
+    );
+  }
+  const enabledRulesetsCount = rulesets.filter((rs) => rs.enabled).length;
+  if (enabledRulesetsCount > MAX_NUMBER_OF_ENABLED_STATIC_RULESETS) {
+    errors.push(
+      `Enabled static rulesets count (${enabledRulesetsCount}) exceeds Chrome DNR limit (${MAX_NUMBER_OF_ENABLED_STATIC_RULESETS})`
+    );
+  }
 
   let totalStaticRules = 0;
+  const rulesByRuleset = {};
+  const globalSeenUrlFilters = new Map();
+  const globalSeenIds = new Map();
+
   for (const rs of rulesets) {
     const full = path.join(EXT_DIR, rs.path);
     if (!fs.existsSync(full)) {
@@ -97,14 +143,35 @@ export function validateExtension() {
       continue;
     }
 
+    const catConfig = CATEGORY_CONFIG[rs.id];
     const seenIds = new Set();
+
     for (const rule of rules) {
       if (!Number.isInteger(rule.id) || rule.id < 1) {
         errors.push(`Ruleset ${rs.id}: invalid rule id ${rule.id}`);
-      } else if (seenIds.has(rule.id)) {
-        errors.push(`Ruleset ${rs.id}: duplicate rule id ${rule.id}`);
       } else {
-        seenIds.add(rule.id);
+        if (seenIds.has(rule.id)) {
+          errors.push(`Ruleset ${rs.id}: duplicate rule id ${rule.id}`);
+        } else {
+          seenIds.add(rule.id);
+        }
+
+        if (globalSeenIds.has(rule.id)) {
+          errors.push(
+            `Duplicate rule id ${rule.id} across rulesets "${globalSeenIds.get(rule.id)}" and "${rs.id}"`
+          );
+        } else {
+          globalSeenIds.set(rule.id, rs.id);
+        }
+
+        if (
+          catConfig &&
+          (rule.id < catConfig.idStart || rule.id > catConfig.idEnd)
+        ) {
+          errors.push(
+            `Ruleset ${rs.id}: rule id ${rule.id} outside expected range ${catConfig.idStart}..${catConfig.idEnd}`
+          );
+        }
       }
 
       if (!VALID_ACTIONS.has(rule.action?.type)) {
@@ -116,10 +183,61 @@ export function validateExtension() {
       const cond = rule.condition || {};
       if (typeof cond.urlFilter !== "string" || cond.urlFilter.length === 0) {
         errors.push(`Ruleset ${rs.id} rule ${rule.id}: missing urlFilter`);
-      } else if (!/^[\x20-\x7E]+$/.test(cond.urlFilter)) {
+      } else {
+        if (!/^[\x20-\x7E]+$/.test(cond.urlFilter)) {
+          errors.push(
+            `Ruleset ${rs.id} rule ${rule.id}: non-ASCII urlFilter "${cond.urlFilter}"`
+          );
+        }
+
+        const normalizedFilterKey = cond.urlFilter.toLowerCase();
+        if (globalSeenUrlFilters.has(normalizedFilterKey)) {
+          errors.push(
+            `Duplicate urlFilter "${cond.urlFilter}" in ruleset "${rs.id}" (already defined in "${globalSeenUrlFilters.get(normalizedFilterKey)}")`
+          );
+        } else {
+          globalSeenUrlFilters.set(normalizedFilterKey, rs.id);
+        }
+
+        if (rule.action?.type === "block" && protectedEntries.length > 0) {
+          const target = extractTargetFromUrlFilter(cond.urlFilter);
+          if (target) {
+            const conflict = findProtectedConflict(
+              {
+                host: target.host,
+                path: target.path,
+                domainType: cond.domainType,
+              },
+              protectedEntries
+            );
+            if (conflict) {
+              errors.push(
+                `Ruleset ${rs.id} rule ${rule.id}: urlFilter "${cond.urlFilter}" conflicts with protected domain "${conflict}"`
+              );
+            }
+          }
+        }
+      }
+
+      if (rs.id === "social" && cond.domainType !== "thirdParty") {
         errors.push(
-          `Ruleset ${rs.id} rule ${rule.id}: non-ASCII urlFilter "${cond.urlFilter}"`
+          `Ruleset social rule ${rule.id}: must set domainType "thirdParty"`
         );
+      }
+
+      if (rule.action?.type === "block") {
+        if (
+          !Array.isArray(cond.resourceTypes) ||
+          cond.resourceTypes.length === 0
+        ) {
+          errors.push(
+            `Ruleset ${rs.id} rule ${rule.id}: blocking rule must explicitly list resourceTypes (excluding main_frame)`
+          );
+        } else if (cond.resourceTypes.includes("main_frame")) {
+          errors.push(
+            `Ruleset ${rs.id} rule ${rule.id}: blocking main_frame is forbidden`
+          );
+        }
       }
 
       if (Array.isArray(cond.resourceTypes)) {
@@ -133,7 +251,49 @@ export function validateExtension() {
       }
     }
 
+    rulesByRuleset[rs.id] = rules.length;
     totalStaticRules += rules.length;
+  }
+
+  if (totalStaticRules > MAX_NUMBER_OF_STATIC_RULES) {
+    errors.push(
+      `Total static rules (${totalStaticRules}) exceeds Chrome DNR guaranteed limit (${MAX_NUMBER_OF_STATIC_RULES})`
+    );
+  }
+
+  // Check cosmetic selectors source & sync with cosmetic.css and content.js
+  const cosmeticJsonPath = path.join(
+    DEFAULT_SOURCES_DIR,
+    "cosmetic-selectors.json"
+  );
+  if (fs.existsSync(cosmeticJsonPath)) {
+    try {
+      const cosmeticConfig = validateCosmeticSelectorsConfig(
+        JSON.parse(fs.readFileSync(cosmeticJsonPath, "utf8"))
+      );
+      const expectedCss = renderCosmeticCss(cosmeticConfig);
+      const actualCss = fs.readFileSync(DEFAULT_COSMETIC_CSS_PATH, "utf8");
+      if (actualCss !== expectedCss) {
+        errors.push(
+          "extension/src/content/cosmetic.css is out of sync with data/filter-sources/cosmetic-selectors.json (run npm run build:rules)"
+        );
+      }
+
+      const actualContentJs = fs.readFileSync(DEFAULT_CONTENT_JS_PATH, "utf8");
+      const expectedContentJs = syncContentJsWithSelectors(
+        actualContentJs,
+        cosmeticConfig
+      );
+      if (actualContentJs !== expectedContentJs) {
+        errors.push(
+          "extension/src/content/content.js selectors are out of sync with data/filter-sources/cosmetic-selectors.json (run npm run build:rules)"
+        );
+      }
+    } catch (err) {
+      errors.push(`Cosmetic selectors validation failed: ${err.message}`);
+    }
+  } else {
+    errors.push("Missing data/filter-sources/cosmetic-selectors.json");
   }
 
   // Check locales parity and CWS limits
@@ -192,6 +352,7 @@ export function validateExtension() {
       version: manifest.version,
       rulesetsCount: rulesets.length,
       totalStaticRules,
+      rulesByRuleset,
       localeKeys: Object.keys(enMessages).length,
     },
   };
