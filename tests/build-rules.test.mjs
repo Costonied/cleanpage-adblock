@@ -232,6 +232,30 @@ test("cosmetic selectors reject overly broad masks and stay synced between cosme
     /Overly broad selector disallowed/
   );
 
+  assert.throws(
+    () =>
+      validateCosmeticSelectorsConfig({
+        ads: [".ad-slot"],
+        annoyances: ["#onetrust-consent-sdk"],
+        siteSpecific: {
+          "habr.com": ['[class*="banner"]'],
+        },
+      }),
+    /Overly broad selector disallowed/
+  );
+
+  assert.throws(
+    () =>
+      validateCosmeticSelectorsConfig({
+        ads: [".ad-slot"],
+        annoyances: ["#onetrust-consent-sdk"],
+        siteSpecific: {
+          "not a domain": [".promo"],
+        },
+      }),
+    /Invalid domain key/
+  );
+
   const cosmeticConfig = validateCosmeticSelectorsConfig(
     JSON.parse(
       fs.readFileSync(
@@ -243,6 +267,12 @@ test("cosmetic selectors reject overly broad masks and stay synced between cosme
 
   const actualCss = fs.readFileSync(DEFAULT_COSMETIC_CSS_PATH, "utf8");
   assert.equal(actualCss, renderCosmeticCss(cosmeticConfig));
+  assert.ok(
+    actualCss.includes(
+      'html[data-cleanpage-cosmetic="on"] [data-cleanpage-collapsed="1"]'
+    ),
+    "Missing dynamic collapsed wrapper rule in cosmetic.css"
+  );
 
   const actualContentJs = fs.readFileSync(DEFAULT_CONTENT_JS_PATH, "utf8");
   assert.equal(
@@ -270,6 +300,20 @@ test("cosmetic selectors reject overly broad masks and stay synced between cosme
       actualContentJs.includes(JSON.stringify(sel)),
       `Missing annoyance selector in content.js: ${sel}`
     );
+  }
+  for (const [domain, selectors] of Object.entries(
+    cosmeticConfig.siteSpecific
+  )) {
+    assert.ok(
+      actualContentJs.includes(`${JSON.stringify(domain)}: [`),
+      `Missing site-specific domain in content.js: ${domain}`
+    );
+    for (const sel of selectors) {
+      assert.ok(
+        actualContentJs.includes(JSON.stringify(sel)),
+        `Missing site-specific selector for ${domain} in content.js: ${sel}`
+      );
+    }
   }
   // Ensure content.js remains a classic script (no ES module import/export)
   assert.equal(/^\s*(?:import|export)\b/m.test(actualContentJs), false);

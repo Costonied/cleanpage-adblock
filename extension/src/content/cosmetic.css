@@ -11,14 +11,30 @@ html[data-cleanpage-cosmetic="on"] [id^="gpt_unit_"],
 html[data-cleanpage-cosmetic="on"] [id^="yandex_rtb_"],
 html[data-cleanpage-cosmetic="on"] [id^="yandex_ad_"],
 html[data-cleanpage-cosmetic="on"] [id^="adfox_"],
+html[data-cleanpage-cosmetic="on"] [id^="AdFox_banner_"],
+html[data-cleanpage-cosmetic="on"] [id^="AdFox_iframe_"],
+html[data-cleanpage-cosmetic="on"] iframe[name^="adfox_transport_"],
+html[data-cleanpage-cosmetic="on"] [class^="yandex_rtb_"],
+html[data-cleanpage-cosmetic="on"] [class*=" yandex_rtb_"],
 html[data-cleanpage-cosmetic="on"] .yandex-rtb,
 html[data-cleanpage-cosmetic="on"] .ya-rtb,
 html[data-cleanpage-cosmetic="on"] .adfox-banner,
+html[data-cleanpage-cosmetic="on"] .adfox-banner-placeholder,
+html[data-cleanpage-cosmetic="on"] .banner-container__placeholder,
+html[data-cleanpage-cosmetic="on"] .roxotAd,
+html[data-cleanpage-cosmetic="on"] .roxotAdContainer,
+html[data-cleanpage-cosmetic="on"] [data-roxot-ad-container],
+html[data-cleanpage-cosmetic="on"] [data-roxot-placement-id],
 html[data-cleanpage-cosmetic="on"] [data-ad-slot],
 html[data-cleanpage-cosmetic="on"] [data-ad-client],
 html[data-cleanpage-cosmetic="on"] [data-ad-unit],
 html[data-cleanpage-cosmetic="on"] [data-ad-region],
 html[data-cleanpage-cosmetic="on"] [data-ad-format],
+html[data-cleanpage-cosmetic="on"] [data-ad-status],
+html[data-cleanpage-cosmetic="on"] [data-ad-name],
+html[data-cleanpage-cosmetic="on"] [data-ad-position],
+html[data-cleanpage-cosmetic="on"] [data-testid="ad-slot"],
+html[data-cleanpage-cosmetic="on"] [data-testid="ad-banner"],
 html[data-cleanpage-cosmetic="on"] [data-google-query-id],
 html[data-cleanpage-cosmetic="on"] [data-dfp-ad],
 html[data-cleanpage-cosmetic="on"] [data-freestar-ad],
@@ -28,10 +44,21 @@ html[data-cleanpage-cosmetic="on"] .ad-container,
 html[data-cleanpage-cosmetic="on"] .ad-wrapper,
 html[data-cleanpage-cosmetic="on"] .ad-slot,
 html[data-cleanpage-cosmetic="on"] .ad-placeholder,
+html[data-cleanpage-cosmetic="on"] .ad-slot-placeholder,
+html[data-cleanpage-cosmetic="on"] .ads-placeholder,
+html[data-cleanpage-cosmetic="on"] .advert-placeholder,
+html[data-cleanpage-cosmetic="on"] .ad-skeleton,
 html[data-cleanpage-cosmetic="on"] .ad-leaderboard,
 html[data-cleanpage-cosmetic="on"] .ad-skyscraper,
 html[data-cleanpage-cosmetic="on"] .ad-sidebar,
+html[data-cleanpage-cosmetic="on"] .ad-sticky,
 html[data-cleanpage-cosmetic="on"] .ad-sticky-footer,
+html[data-cleanpage-cosmetic="on"] .ad-unit,
+html[data-cleanpage-cosmetic="on"] .ad-box,
+html[data-cleanpage-cosmetic="on"] .ad-block,
+html[data-cleanpage-cosmetic="on"] .ad-frame,
+html[data-cleanpage-cosmetic="on"] .gpt-ad,
+html[data-cleanpage-cosmetic="on"] .dfp-ad,
 html[data-cleanpage-cosmetic="on"] .adsbox,
 html[data-cleanpage-cosmetic="on"] .advert-banner,
 html[data-cleanpage-cosmetic="on"] .advertisement-box,
@@ -64,8 +91,12 @@ html[data-cleanpage-cosmetic="on"] iframe[src*="criteo.com"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="criteo.net"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="an.yandex.ru"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="yabs.yandex.ru"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="yandex.ru/ads/"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="yandex.ru/adfox/"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="adfox.ru"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="adriver.ru"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="ad.mail.ru"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="skcrtxr.com"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="taboola.com"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="outbrain.com"],
 html[data-cleanpage-cosmetic="on"] iframe[src*="mgid.com"],
@@ -79,6 +110,23 @@ html[data-cleanpage-cosmetic="on"] iframe[src*="teads.tv"] {
   visibility: hidden !important;
   height: 0 !important;
   min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Dynamically collapsed empty ad wrappers & blocked ad placeholders */
+html[data-cleanpage-cosmetic="on"] [data-cleanpage-collapsed="1"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
   overflow: hidden !important;
 }
 

@@ -49,9 +49,16 @@ matchid.adfox.yandex.ru
 ssp.yandex.ru
 adsdk.yandex.ru
 adv.yandex.ru
+yandex.ru/ads/ thirdParty
+yandex.ru/adfox/ thirdParty
+yandex.ru/an/ thirdParty
+yandex.com/ads/ thirdParty
+yandex.com/adfox/ thirdParty
+yastatic.net/partner-code-bundles/ thirdParty
 
 # --- VK / Mail.ru / MyTarget / Rambler / RU & CIS Ad Networks ---
 ad.mail.ru
+skcrtxr.com thirdParty
 r.mradx.net
 target.my.com
 ads.vk.com
