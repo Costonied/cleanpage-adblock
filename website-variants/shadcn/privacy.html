@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Privacy Policy - CleanPage AdBlock</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-128.png" alt="" />
+          <span>CleanPage AdBlock</span>
+          <span class="version-tag">v1.0.0</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html#specs">Specs</a>
+          <a href="index.html#permissions">Permissions</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="doc-section">
+      <div class="wrap wrap-narrow">
+        <div class="doc-head">
+          <h1>Privacy Policy</h1>
+          <p>Effective December 23, 2026 - CleanPage AdBlock for Google Chrome</p>
+        </div>
+
+        <article class="prose">
+          <div class="note-box">
+            <strong>Summary:</strong> CleanPage AdBlock collects zero personal
+            data, browsing history, or telemetry. All filtering executes 100%
+            locally in your Chrome browser.
+          </div>
+
+          <h2>1. Data We Do Not Collect</h2>
+          <p>
+            CleanPage AdBlock does <strong>not</strong> collect, log, transmit,
+            sell, or share any of the following:
+          </p>
+          <ul>
+            <li>Browsing history, visited URLs, or search queries</li>
+            <li>Web page content, form inputs, or browser cookies</li>
+            <li>IP addresses, account identifiers, or device fingerprints</li>
+            <li>Usage telemetry, crash reports, or analytics events</li>
+          </ul>
+          <p>
+            The extension makes zero requests to developer-controlled servers
+            and never downloads or executes remote code.
+          </p>
+
+          <h2>2. Local Rule Evaluation</h2>
+          <p>
+            All filter lists (ads, trackers, social widgets, and cookie
+            annoyances) and cosmetic CSS rules are statically bundled inside the
+            extension package and evaluated locally by Chrome's
+            <code>declarativeNetRequest</code> API and local content scripts.
+          </p>
+
+          <h2>3. Locally Stored Settings</h2>
+          <p>
+            Your preferences (enabled filter categories, global pause state,
+            badge counter setting, allowlist, custom blocked domains, and custom
+            CSS selectors) are stored exclusively via
+            <code>chrome.storage.sync</code> within your Chrome profile. The
+            developer has no access to this data, and you can export or clear it
+            at any time.
+          </p>
+
+          <h2>4. Permissions Justification</h2>
+          <ul>
+            <li>
+              <code>declarativeNetRequest</code> - Blocks network requests to
+              ad, tracker, social widget, and annoyance domains locally.
+            </li>
+            <li>
+              <code>declarativeNetRequestFeedback</code> - Reads local matched
+              rule counts for the active tab to display the popup counter.
+            </li>
+            <li>
+              <code>storage</code> - Persists your configuration locally in
+              <code>chrome.storage.sync</code>.
+            </li>
+            <li>
+              <code>tabs</code> - Reads the active tab's hostname when you open
+              the popup so you can toggle allowlist status for the current site.
+            </li>
+            <li>
+              <code>http://*/*</code> and <code>https://*/*</code> - Required to
+              apply local cosmetic hiding rules on visited pages and report
+              per-tab blocked request counts.
+            </li>
+          </ul>
+
+          <h2>5. Chrome Web Store User Data Policy</h2>
+          <p>
+            CleanPage AdBlock complies with the Chrome Web Store User Data
+            Policy, including Limited Use requirements. Because no user data is
+            collected or transmitted outside the browser, no data is shared with
+            third parties or used for advertising or profiling.
+          </p>
+
+          <h2>6. Website Privacy</h2>
+          <p>
+            This static website (<code>cleanpage.isavin.dev</code>) loads only
+            local assets and fonts, with zero tracking cookies and zero
+            third-party analytics scripts.
+          </p>
+
+          <h2>7. Changes &amp; Contact</h2>
+          <p>
+            Policy updates will be published on this page with a revised
+            effective date. For privacy questions, email
+            <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a> or
+            visit the <a href="support.html">Support page</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>CleanPage AdBlock - cleanpage.isavin.dev</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

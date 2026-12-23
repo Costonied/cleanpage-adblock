@@ -82,3 +82,37 @@ test("website internal href/src references resolve to existing files", () => {
     }
   }
 });
+
+test("all three design variants are complete, English-only, and have valid links", () => {
+  const variantsRoot = path.resolve(__dirname, "../website-variants");
+  assert.equal(fs.existsSync(path.join(variantsRoot, "index.html")), true);
+
+  for (const variant of ["shadcn", "primer", "swiss"]) {
+    const dir = path.join(variantsRoot, variant);
+    for (const page of HTML_PAGES) {
+      const full = path.join(dir, page);
+      assert.equal(fs.existsSync(full), true, `Missing ${variant}/${page}`);
+      const html = fs.readFileSync(full, "utf8");
+      assert.equal(/[А-Яа-яЁё]/.test(html), false, `Cyrillic found in ${variant}/${page}`);
+      assert.equal(/[–—]/.test(html), false, `Long dash found in ${variant}/${page}`);
+      const matches = html.matchAll(/(?:href|src)="([^"]+)"/g);
+      for (const [, rawTarget] of matches) {
+        if (
+          rawTarget.startsWith("http://") ||
+          rawTarget.startsWith("https://") ||
+          rawTarget.startsWith("mailto:") ||
+          rawTarget.startsWith("#")
+        ) {
+          continue;
+        }
+        const cleanPath = rawTarget.split("#", 1)[0].split("?", 1)[0];
+        if (!cleanPath) continue;
+        assert.equal(
+          fs.existsSync(path.join(dir, cleanPath)),
+          true,
+          `Broken link "${rawTarget}" in ${variant}/${page}`
+        );
+      }
+    }
+  }
+});

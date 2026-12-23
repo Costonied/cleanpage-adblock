@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CleanPage AdBlock - Chrome Manifest V3 Ad Blocker</title>
+    <meta
+      name="description"
+      content="Local-first Chrome Manifest V3 ad and tracker blocker built on declarativeNetRequest."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="vendor/primer.css" />
+    <link rel="stylesheet" href="custom.css" />
+  </head>
+  <body class="color-bg-default color-fg-default">
+    <header class="Header border-bottom color-border-default color-bg-subtle">
+      <div class="container-lg width-full d-flex flex-wrap flex-items-center flex-justify-between">
+        <div class="Header-item">
+          <a href="index.html" class="Header-link f4 d-flex flex-items-center color-fg-default">
+            <img src="assets/logo-128.png" width="24" height="24" alt="" class="mr-2 rounded-2" />
+            <span>CleanPage AdBlock</span>
+            <span class="Label Label--secondary ml-2">v1.0.0</span>
+          </a>
+        </div>
+        <nav class="d-flex flex-items-center" aria-label="Primary">
+          <div class="Header-item">
+            <a href="index.html" class="Header-link cp-nav-active">Overview</a>
+          </div>
+          <div class="Header-item">
+            <a href="privacy.html" class="Header-link color-fg-muted">Privacy Policy</a>
+          </div>
+          <div class="Header-item">
+            <a href="support.html" class="Header-link color-fg-muted">Support</a>
+          </div>
+          <div class="Header-item mr-0">
+            <a href="terms.html" class="Header-link color-fg-muted">Terms</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-lg px-3 px-md-4 py-5">
+      <div class="Subhead pb-4 mb-4">
+        <div class="Subhead-heading f1 text-semibold">
+          CleanPage AdBlock for Google Chrome
+        </div>
+        <div class="Subhead-actions mt-2 mt-md-0">
+          <a
+            href="https://chromewebstore.google.com/"
+            rel="noopener noreferrer"
+            class="btn btn-primary mr-2"
+          >
+            Add to Chrome
+          </a>
+          <a href="privacy.html" class="btn">Privacy Policy</a>
+        </div>
+        <div class="Subhead-description f4 color-fg-muted mt-2">
+          Lightweight, 100% local ad and tracker blocker built natively on Chrome Manifest V3
+          <code>declarativeNetRequest</code>. Zero telemetry, zero external servers, zero remote code.
+        </div>
+      </div>
+
+      <div class="Layout Layout--flowRow-until-md Layout--sidebarPosition-end">
+        <div class="Layout-main">
+          <div class="flash mb-4">
+            <strong>Privacy guarantee:</strong> CleanPage AdBlock never reads, logs, transmits, or sells
+            browsing history or page contents. All filter lists are statically bundled inside the extension package.
+          </div>
+
+          <div class="Box mb-4">
+            <div class="Box-header d-flex flex-items-center flex-justify-between">
+              <h2 class="Box-title">Bundled Filter Lists (158 static rules)</h2>
+              <span class="Label Label--success">Manifest V3 DNR</span>
+            </div>
+            <ul>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/ads.json</code>
+                    <span class="Label Label--success ml-2">Enabled by default</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Advertising networks, display banners, pop-unders, and video ad servers.
+                  </div>
+                </div>
+                <span class="Counter ml-3">80</span>
+              </li>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/trackers.json</code>
+                    <span class="Label Label--success ml-2">Enabled by default</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Analytics counters, session replay scripts, and third-party tracking pixels.
+                  </div>
+                </div>
+                <span class="Counter ml-3">45</span>
+              </li>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/annoyances.json</code>
+                    <span class="Label Label--success ml-2">Enabled by default</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Cookie consent managers, push notification prompts, and promotional overlays.
+                  </div>
+                </div>
+                <span class="Counter ml-3">15</span>
+              </li>
+              <li class="Box-row d-flex flex-items-center flex-justify-between">
+                <div>
+                  <div class="text-semibold">
+                    <code>rules/social.json</code>
+                    <span class="Label Label--secondary ml-2">Optional</span>
+                  </div>
+                  <div class="f6 color-fg-muted mt-1">
+                    Third-party social share widgets and cross-site social tracking pixels.
+                  </div>
+                </div>
+                <span class="Counter ml-3">18</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h2 class="Box-title">Interface Preview</h2>
+            </div>
+            <div class="Box-body">
+              <div class="d-flex flex-column flex-md-row gutter-condensed">
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                  <img
+                    src="assets/screenshot-popup.png"
+                    alt="CleanPage AdBlock popup"
+                    class="cp-shot mb-2"
+                    loading="lazy"
+                  />
+                  <div class="f6 color-fg-muted">
+                    <strong>Toolbar popup:</strong> live per-tab counters, one-click allowlist pause, and category switches.
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <img
+                    src="assets/screenshot-options.png"
+                    alt="CleanPage AdBlock settings page"
+                    class="cp-shot mb-2"
+                    loading="lazy"
+                  />
+                  <div class="f6 color-fg-muted">
+                    <strong>Settings page:</strong> allowlist, custom blocked domains, custom CSS selectors, and JSON backup.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h2 class="Box-title">Permissions Breakdown</h2>
+            </div>
+            <div class="overflow-auto">
+              <table class="cp-perm-table f5">
+                <thead>
+                  <tr>
+                    <th>Permission</th>
+                    <th>Usage</th>
+                    <th>External data</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>declarativeNetRequest</code></td>
+                    <td class="color-fg-muted">
+                      Executes static filter lists and dynamic allowlist / custom domain rules inside Chrome.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>declarativeNetRequestFeedback</code></td>
+                    <td class="color-fg-muted">
+                      Calls <code>getMatchedRules()</code> locally for the active tab to render the popup counter.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>storage</code></td>
+                    <td class="color-fg-muted">
+                      Persists preferences, allowlist, custom domains, and CSS selectors in <code>chrome.storage.sync</code>.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>tabs</code></td>
+                    <td class="color-fg-muted">
+                      Reads the active tab's hostname when opening the popup to pause or resume protection per site.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>http(s)://*/*</code></td>
+                    <td class="color-fg-muted">
+                      Applies local cosmetic hiding CSS at <code>document_start</code> and enables per-tab matched counts.
+                    </td>
+                    <td><span class="Label Label--secondary">None</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <aside class="Layout-sidebar">
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h3 class="Box-title">Package Details</h3>
+            </div>
+            <div class="Box-body f5">
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Version</span>
+                <code>1.0.0</code>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Manifest</span>
+                <code>V3</code>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Chrome</span>
+                <span>114+</span>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Package size</span>
+                <span>39.4 KB</span>
+              </div>
+              <div class="d-flex flex-justify-between mb-2">
+                <span class="color-fg-muted">Languages</span>
+                <span>EN, RU</span>
+              </div>
+              <div class="d-flex flex-justify-between">
+                <span class="color-fg-muted">License</span>
+                <span>MIT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="Box mb-4">
+            <div class="Box-header">
+              <h3 class="Box-title">Key Capabilities</h3>
+            </div>
+            <ul>
+              <li class="Box-row f5 color-fg-muted">
+                <strong class="color-fg-default d-block">Cosmetic filtering</strong>
+                Collapses leftover ad placeholders and cookie banners locally.
+              </li>
+              <li class="Box-row f5 color-fg-muted">
+                <strong class="color-fg-default d-block">Per-site allowlist</strong>
+                Priority-100 allow rules pause blocking on trusted sites immediately.
+              </li>
+              <li class="Box-row f5 color-fg-muted">
+                <strong class="color-fg-default d-block">Custom rules &amp; JSON backup</strong>
+                Add custom domains and CSS selectors, export or import JSON anytime.
+              </li>
+            </ul>
+          </div>
+
+          <div class="Box">
+            <div class="Box-header">
+              <h3 class="Box-title">Documentation</h3>
+            </div>
+            <ul>
+              <li class="Box-row"><a href="privacy.html">Privacy Policy</a></li>
+              <li class="Box-row"><a href="support.html">Support &amp; Troubleshooting</a></li>
+              <li class="Box-row"><a href="terms.html">Terms of Use</a></li>
+              <li class="Box-row">
+                <a href="mailto:isavin.dev@gmail.com">isavin.dev@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="border-top color-border-default py-4 color-fg-muted f6">
+      <div class="container-lg px-3 px-md-4 d-flex flex-wrap flex-justify-between flex-items-center">
+        <span>CleanPage AdBlock - cleanpage.isavin.dev</span>
+        <div>
+          <a href="privacy.html" class="Link--secondary mr-3">Privacy Policy</a>
+          <a href="support.html" class="Link--secondary mr-3">Support</a>
+          <a href="terms.html" class="Link--secondary">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

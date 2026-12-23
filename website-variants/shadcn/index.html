@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>CleanPage AdBlock - Local Manifest V3 Ad Blocker for Chrome</title>
+    <meta
+      name="description"
+      content="Minimalist Chrome Manifest V3 ad and tracker blocker. 158 bundled declarativeNetRequest rules, cosmetic filtering, and zero telemetry."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-128.png" alt="" />
+          <span>CleanPage AdBlock</span>
+          <span class="version-tag">v1.0.0</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#specs">Specs</a>
+          <a href="#permissions">Permissions</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="hero-kicker">Chrome Manifest V3 Extension</div>
+            <h1>Quiet, local ad blocking for Google Chrome.</h1>
+            <p class="hero-desc">
+              CleanPage AdBlock filters ad networks, analytics trackers, and
+              cookie overlays using Chrome's native declarativeNetRequest
+              engine. Everything stays on your device - no remote scripts, no
+              telemetry, no accounts.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="https://chromewebstore.google.com/"
+                rel="noopener noreferrer"
+              >
+                Install from Chrome Web Store
+              </a>
+              <a class="btn btn-outline" href="privacy.html">Privacy Policy</a>
+            </div>
+            <div class="meta-inline">
+              <span>Chrome 114+</span>
+              <span>39 KB package</span>
+              <span>MIT License</span>
+              <span>Zero external requests</span>
+            </div>
+          </div>
+
+          <aside class="inspector" aria-label="Bundled rulesets overview">
+            <div class="inspector-bar">
+              <span class="inspector-title">declarative_net_request</span>
+              <span class="status-pill">active</span>
+            </div>
+            <div class="inspector-body">
+              <div class="ruleset-row">
+                <div>
+                  <div class="ruleset-name">rules/ads.json</div>
+                  <div class="ruleset-sub">Ad networks, banners, pop-unders</div>
+                </div>
+                <span class="ruleset-count">80 rules</span>
+                <span class="badge-on">ON</span>
+              </div>
+              <div class="ruleset-row">
+                <div>
+                  <div class="ruleset-name">rules/trackers.json</div>
+                  <div class="ruleset-sub">Analytics, session replay, pixels</div>
+                </div>
+                <span class="ruleset-count">45 rules</span>
+                <span class="badge-on">ON</span>
+              </div>
+              <div class="ruleset-row">
+                <div>
+                  <div class="ruleset-name">rules/annoyances.json</div>
+                  <div class="ruleset-sub">Consent overlays, push prompts</div>
+                </div>
+                <span class="ruleset-count">15 rules</span>
+                <span class="badge-on">ON</span>
+              </div>
+              <div class="ruleset-row">
+                <div>
+                  <div class="ruleset-name">rules/social.json</div>
+                  <div class="ruleset-sub">Third-party social tracking scripts</div>
+                </div>
+                <span class="ruleset-count">18 rules</span>
+                <span class="badge-off">OPT</span>
+              </div>
+            </div>
+            <div class="inspector-foot">
+              <span>+ dynamic allowlist &amp; custom domains</span>
+              <span>100% local</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="specs">
+        <div class="wrap">
+          <div class="section-label">Architecture</div>
+          <h2>Built directly on Manifest V3 primitives</h2>
+          <p class="section-lead">
+            No background webRequest proxies and no remotely fetched filter
+            code. Static rules compile inside Chrome for predictable memory and
+            latency.
+          </p>
+
+          <div class="hairline-grid">
+            <div class="hairline-cell">
+              <div class="cell-metric">158 rules</div>
+              <h3>Four toggleable static rulesets</h3>
+              <p>
+                Enable or disable ads, trackers, social widgets, and cookie
+                annoyances independently from the popup or Settings page.
+              </p>
+            </div>
+            <div class="hairline-cell">
+              <div class="cell-metric">document_start</div>
+              <h3>Cosmetic container hiding</h3>
+              <p>
+                Collapses empty ad frames and consent popups before paint while
+                respecting your global toggle and per-site allowlist.
+              </p>
+            </div>
+            <div class="hairline-cell">
+              <div class="cell-metric">Priority 100</div>
+              <h3>Per-site allowlist &amp; custom domains</h3>
+              <p>
+                Pause protection on any site in one click, add custom blocked
+                domains as dynamic DNR rules, or write your own CSS selectors.
+              </p>
+            </div>
+            <div class="hairline-cell">
+              <div class="cell-metric">0 bytes sent</div>
+              <h3>Local storage &amp; JSON backup</h3>
+              <p>
+                Preferences live exclusively in <code>chrome.storage.sync</code>.
+                Export and import your setup as plain JSON whenever you need.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="interface">
+        <div class="wrap">
+          <div class="section-label">Interface</div>
+          <h2>Toolbar popup and settings</h2>
+          <p class="section-lead">
+            Minimal controls for daily browsing, with full rule management one
+            click away.
+          </p>
+          <div class="shots-row">
+            <figure class="shot-frame">
+              <img
+                src="assets/screenshot-popup.png"
+                alt="CleanPage AdBlock toolbar popup"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Popup</strong> - live per-tab blocked request and hidden
+                element counts, site allowlist toggle, and category switches.
+              </figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img
+                src="assets/screenshot-options.png"
+                alt="CleanPage AdBlock settings page"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Settings</strong> - allowlist management, custom blocked
+                domains, custom CSS selectors, and JSON import/export.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="permissions">
+        <div class="wrap">
+          <div class="section-label">Transparency</div>
+          <h2>Requested Chrome permissions</h2>
+          <p class="section-lead">
+            Every permission in <code>manifest.json</code> is scoped to local
+            filtering and UI state. Full legal text is available in the
+            <a href="privacy.html" style="text-decoration: underline">Privacy Policy</a>.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Purpose</th>
+                  <th>Data transmitted</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>declarativeNetRequest</code></td>
+                  <td>
+                    Evaluates bundled static filter lists and user-defined
+                    dynamic allowlist/block rules inside Chrome.
+                  </td>
+                  <td class="cell-none">None</td>
+                </tr>
+                <tr>
+                  <td><code>declarativeNetRequestFeedback</code></td>
+                  <td>
+                    Reads per-tab matched rule counts locally via
+                    <code>getMatchedRules()</code> to show the popup counter.
+                  </td>
+                  <td class="cell-none">None</td>
+                </tr>
+                <tr>
+                  <td><code>storage</code></td>
+                  <td>
+                    Saves filter toggles, trusted sites, custom domains, and CSS
+                    selectors in <code>chrome.storage.sync</code>.
+                  </td>
+                  <td class="cell-none">None</td>
+                </tr>
+                <tr>
+                  <td><code>tabs</code></td>
+                  <td>
+                    Reads the active tab's hostname when opening the popup so
+                    you can pause or resume protection on that site.
+                  </td>
+                  <td class="cell-none">None</td>
+                </tr>
+                <tr>
+                  <td><code>http(s)://*/*</code></td>
+                  <td>
+                    Injects the local cosmetic CSS/script on web pages (unless
+                    allowlisted) and enables per-tab rule counters.
+                  </td>
+                  <td class="cell-none">None</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-label">FAQ</div>
+          <h2>Common questions</h2>
+          <div class="accordion">
+            <details>
+              <summary>Does CleanPage AdBlock collect any browsing history?</summary>
+              <p>
+                No. The extension has no analytics, no backend server, and no
+                remote code. All filtering happens locally inside your Chrome
+                browser.
+              </p>
+            </details>
+            <details>
+              <summary>How do I disable blocking on a website that breaks?</summary>
+              <p>
+                Open the CleanPage popup on that tab, click "Pause on this site",
+                and click "Reload". The domain and its subdomains are added to
+                your allowlist with priority 100.
+              </p>
+            </details>
+            <details>
+              <summary>Can I back up my custom filters?</summary>
+              <p>
+                Yes. Open Settings &amp; custom filters and use Export JSON /
+                Import JSON to move your rules between browser profiles.
+              </p>
+            </details>
+            <details>
+              <summary>How do I report a bug or compatibility issue?</summary>
+              <p>
+                See the <a href="support.html" style="text-decoration: underline">Support page</a>
+                or email <a href="mailto:isavin.dev@gmail.com" style="text-decoration: underline">isavin.dev@gmail.com</a>.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>CleanPage AdBlock - cleanpage.isavin.dev</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
