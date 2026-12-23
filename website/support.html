@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0c131a" />
+    <title>Support - CleanPage AdBlock</title>
+    <meta
+      name="description"
+      content="Help, troubleshooting, and developer contact for CleanPage AdBlock Chrome extension."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-128.png" alt="CleanPage AdBlock logo" />
+          <span>CleanPage AdBlock</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#permissions">Permissions</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html" aria-current="page">Support</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="container container-doc">
+        <div class="doc-header">
+          <h1>Support &amp; Troubleshooting</h1>
+          <p class="doc-meta">
+            Quick answers for CleanPage AdBlock users on Google Chrome
+          </p>
+        </div>
+
+        <article class="doc-card doc-content">
+          <h2>1. A website is not loading properly</h2>
+          <p>
+            Some websites depend on third-party scripts or consent managers that
+            may be blocked by strict filter categories. To fix a specific site:
+          </p>
+          <ol>
+            <li>
+              Click the <strong>CleanPage AdBlock</strong> icon in your Chrome
+              toolbar.
+            </li>
+            <li>
+              Click <strong>Pause on this site</strong> to add the domain to
+              your Trusted Sites (Allowlist).
+            </li>
+            <li>Click <strong>Reload</strong> to refresh the tab.</li>
+          </ol>
+          <p>
+            You can also keep ad blocking enabled and turn off only the
+            <strong>Cookie Banners &amp; Annoyances</strong> or
+            <strong>Trackers &amp; Analytics</strong> toggle in the popup.
+          </p>
+
+          <h2>2. Blocking an extra domain or page element</h2>
+          <p>
+            Open the popup and select <strong>Settings &amp; custom filters</strong>:
+          </p>
+          <ul>
+            <li>
+              <strong>Custom Blocked Domains:</strong> Enter any domain (for
+              example, <code>ads.example.com</code>) and click Add to block all
+              subresource requests to that domain.
+            </li>
+            <li>
+              <strong>Custom CSS Selectors:</strong> Enter one CSS selector per
+              line (for example, <code>.promo-banner</code>) and click Save
+              selectors.
+            </li>
+          </ul>
+
+          <h2>3. Backing up or restoring settings</h2>
+          <p>
+            In <strong>Settings &amp; custom filters</strong>, scroll to
+            <strong>Backup &amp; Reset</strong>. Use
+            <strong>Export JSON</strong> to download your configuration file, or
+            <strong>Import JSON</strong> to restore it on another profile.
+          </p>
+
+          <h2>4. Resetting to default settings</h2>
+          <p>
+            If a custom rule causes unexpected behavior, open Settings and click
+            <strong>Reset to defaults</strong>. This clears your custom
+            domains, CSS selectors, and allowlist and restores the default
+            filter categories.
+          </p>
+
+          <h2>5. Contact Support</h2>
+          <div class="callout">
+            Need help, want to report a missed ad, or found a site compatibility
+            issue? Email us at
+            <a href="mailto:support@isavin.dev">support@isavin.dev</a>.
+          </div>
+          <p>
+            When reporting an issue, please include the website domain, your
+            Chrome version, and which filter categories are enabled. Do not send
+            passwords or personal account information.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>CleanPage AdBlock - Built for a quieter, faster web.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

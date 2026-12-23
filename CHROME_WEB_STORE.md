@@ -42,16 +42,13 @@ dist/cleanpage-adblock-v1.0.0.zip
 
 ---
 
-## Шаг 4. Публичный URL для Privacy Policy
+## Шаг 4. Публикация сайта и Privacy Policy на `cleanpage.isavin.dev`
 
-Так как расширение использует `host_permissions`, Chrome Web Store требует публично доступную ссылку на политику конфиденциальности.
-Готовые тексты уже есть в репозитории:
-- `PRIVACY_POLICY.md`
-- `docs/privacy-policy.html`
-
-Варианты быстрого размещения публичной ссылки:
-- **Вариант A (свой сайт):** залить `docs/privacy-policy.html` на ваш хостинг/домен.
-- **Вариант B (GitHub Gist / публичный Pages-репо):** создать публичный Gist с текстом `PRIVACY_POLICY.md` или включить GitHub Pages в отдельном публичном мини-репозитории с `privacy-policy.html`.
+Готовый статический сайт на английском языке лежит в папке `website/` (чистый HTML + CSS, без зависимостей и трекеров).
+После публикации папки `website/` на субдомене `https://cleanpage.isavin.dev` используйте в Developer Dashboard следующие URL:
+- **Homepage URL:** `https://cleanpage.isavin.dev/`
+- **Privacy Policy URL:** `https://cleanpage.isavin.dev/privacy.html`
+- **Support URL:** `https://cleanpage.isavin.dev/support.html`
 
 ---
 

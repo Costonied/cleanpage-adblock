@@ -46,7 +46,8 @@ Required for two core features of an ad blocker: (1) injecting a local cosmetic 
 ## Privacy Policy URL
 Chrome Web Store **обязательно требует публичный URL** политики конфиденциальности, так как расширение использует `host_permissions`.
 
-Готовая HTML-страница лежит в `docs/privacy-policy.html` (и Markdown в `PRIVACY_POLICY.md`).
-Поскольку репозиторий приватный, самый быстрый способ получить постоянную публичную ссылку (бесплатно за 1 минуту):
-1. Создать публичный GitHub Gist с текстом `PRIVACY_POLICY.md`, или
-2. Создать отдельный мини-репозиторий с включённым GitHub Pages для `docs/privacy-policy.html` (или положить на свой сайт, например `https://your-domain.example/cleanpage-privacy.html`).
+Готовый статический сайт расширения лежит в папке `website/` (на английском языке, со всеми документами для CWS):
+- **Homepage URL:** `https://cleanpage.isavin.dev/`
+- **Privacy Policy URL:** `https://cleanpage.isavin.dev/privacy.html`
+- **Support URL:** `https://cleanpage.isavin.dev/support.html`
+- **Terms of Use:** `https://cleanpage.isavin.dev/terms.html`

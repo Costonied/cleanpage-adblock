@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0c131a" />
+    <title>Privacy Policy - CleanPage AdBlock</title>
+    <meta
+      name="description"
+      content="Privacy Policy for CleanPage AdBlock Chrome extension. 100% local filtering with zero data collection, zero analytics, and zero remote code."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo-128.png" alt="CleanPage AdBlock logo" />
+          <span>CleanPage AdBlock</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#permissions">Permissions</a>
+          <a href="privacy.html" aria-current="page">Privacy Policy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="container container-doc">
+        <div class="doc-header">
+          <h1>Privacy Policy</h1>
+          <p class="doc-meta">
+            Effective Date: December 23, 2026 - Applies to CleanPage AdBlock for
+            Google Chrome
+          </p>
+        </div>
+
+        <article class="doc-card doc-content">
+          <div class="callout">
+            <strong>Short version:</strong> CleanPage AdBlock does not collect,
+            store on external servers, transmit, or sell any of your personal
+            data or browsing activity. Everything runs 100% locally in your
+            Chrome browser.
+          </div>
+
+          <h2>1. Information We Do Not Collect</h2>
+          <p>
+            CleanPage AdBlock is engineered as a strictly local browser
+            extension. We do <strong>not</strong> collect, log, transmit, or
+            have access to:
+          </p>
+          <ul>
+            <li>Browsing history, visited URLs, or search queries</li>
+            <li>Web page content, form inputs, or cookies</li>
+            <li>Personal identifiers, IP addresses, or device fingerprints</li>
+            <li>Usage analytics, crash telemetry, or advertising metrics</li>
+          </ul>
+          <p>
+            The extension makes zero network requests to developer-controlled or
+            third-party analytics servers, and downloads no remote code.
+          </p>
+
+          <h2>2. How Filtering Works Locally</h2>
+          <p>
+            All built-in filter lists (ads, trackers, social widgets, and cookie
+            annoyances) and cosmetic CSS rules are bundled statically inside the
+            extension package. Network filtering is performed natively by
+            Chrome's <code>declarativeNetRequest</code> engine, and cosmetic
+            hiding is applied locally on web pages by bundled content scripts.
+          </p>
+
+          <h2>3. Locally Stored Preferences</h2>
+          <p>
+            To remember your configuration, CleanPage AdBlock stores your
+            settings inside Chrome's built-in extension storage
+            (<code>chrome.storage.sync</code>):
+          </p>
+          <ul>
+            <li>Global protection on/off switch and badge counter toggle</li>
+            <li>Enabled or disabled filter categories</li>
+            <li>Your trusted sites allowlist</li>
+            <li>Your custom blocked domains and custom CSS selectors</li>
+          </ul>
+          <p>
+            This data stays within your Chrome browser profile (and syncs via
+            your own Google account only if Chrome Sync is enabled by you). The
+            developer has no access to this data. You can export, edit, or wipe
+            it at any time from the Settings page or by uninstalling the
+            extension.
+          </p>
+
+          <h2>4. Browser Permissions Explanation</h2>
+          <ul>
+            <li>
+              <code>declarativeNetRequest</code> - Blocks network requests to
+              advertising, tracking, social widget, and annoyance domains
+              locally using static and user-defined dynamic rules.
+            </li>
+            <li>
+              <code>declarativeNetRequestFeedback</code> - Calls
+              <code>getMatchedRules()</code> locally for the active tab solely
+              to display the blocked request count in the extension popup. No
+              matched URLs or counts are stored persistently or transmitted.
+            </li>
+            <li>
+              <code>storage</code> - Persists your filter toggles, allowlist,
+              custom domains, and custom CSS selectors locally in Chrome.
+            </li>
+            <li>
+              <code>tabs</code> - Reads the active tab's hostname when you open
+              the popup so you can pause or resume protection on that specific
+              site, and reloads the tab when you click the Reload button.
+            </li>
+            <li>
+              <code>http://*/*</code> and <code>https://*/*</code> host
+              permissions - Required to inject local cosmetic hiding styles on
+              visited web pages (respecting your allowlist) and to allow Chrome
+              to report per-tab blocked request counts in the popup.
+            </li>
+          </ul>
+
+          <h2>5. Chrome Web Store User Data Policy Compliance</h2>
+          <p>
+            CleanPage AdBlock complies fully with the Chrome Web Store User Data
+            Policy, including the Limited Use requirements. Because no user data
+            is collected or transmitted outside your device, no data is ever
+            transferred to third parties, used for advertising, or used for
+            profiling or creditworthiness.
+          </p>
+
+          <h2>6. Website Privacy</h2>
+          <p>
+            This informational website (<code>cleanpage.isavin.dev</code>) is a
+            static site with no third-party advertising trackers, no analytics
+            scripts, and no tracking cookies.
+          </p>
+
+          <h2>7. Children's Privacy</h2>
+          <p>
+            CleanPage AdBlock does not knowingly collect any personal
+            information from anyone, including children under the age of 13.
+          </p>
+
+          <h2>8. Changes to This Policy</h2>
+          <p>
+            If future updates ever change how permissions or local settings
+            work, this Privacy Policy will be updated with a new effective date
+            prior to publishing the updated extension version.
+          </p>
+
+          <h2>9. Contact</h2>
+          <p>
+            If you have questions about this Privacy Policy or CleanPage
+            AdBlock's privacy practices, please reach out via the
+            <a href="support.html">Support page</a> or email
+            <a href="mailto:support@isavin.dev">support@isavin.dev</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>CleanPage AdBlock - Built for a quieter, faster web.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html">Support</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
