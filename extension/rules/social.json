@@ -1,0 +1,20 @@
+[
+  { "id": 3001, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||connect.facebook.net^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3002, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||facebook.com/tr^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3003, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||analytics.tiktok.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3004, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||px.ads.linkedin.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3005, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||snap.licdn.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3006, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||static.ads-twitter.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3007, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||analytics.twitter.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3008, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||t.co/i/adsct^", "domainType": "thirdParty", "resourceTypes": ["image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3009, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||ct.pinterest.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3010, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||s.pinimg.com/ct/^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3011, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sc-static.net/scevent^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3012, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||tr.snapchat.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3013, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||alb.reddit.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3014, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||addthis.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "other"] } },
+  { "id": 3015, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sharethis.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "other"] } },
+  { "id": 3016, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||addtoany.com^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "sub_frame", "xmlhttprequest", "other"] } },
+  { "id": 3017, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||vk.com/rtrg^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 3018, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||yastatic.net/share2/^", "domainType": "thirdParty", "resourceTypes": ["script", "image", "sub_frame", "other"] } }
+]

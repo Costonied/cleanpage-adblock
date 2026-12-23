@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "CleanPage AdBlock"
+  },
+  "extDescription": {
+    "message": "Быстрый блокировщик рекламы и трекеров для Chrome. Убирает баннеры, всплывающие окна и cookie-уведомления локально без слежки."
+  },
+  "statusProtected": {
+    "message": "Защита включена"
+  },
+  "statusPaused": {
+    "message": "Защита приостановлена"
+  },
+  "statusSiteAllowed": {
+    "message": "Приостановлено на этом сайте"
+  },
+  "statNetworkLabel": {
+    "message": "Запросов заблокировано"
+  },
+  "statCosmeticLabel": {
+    "message": "Элементов скрыто"
+  },
+  "currentSiteLabel": {
+    "message": "Текущий сайт"
+  },
+  "unsupportedPage": {
+    "message": "Системная страница браузера"
+  },
+  "pauseOnSite": {
+    "message": "Пауза на этом сайте"
+  },
+  "resumeOnSite": {
+    "message": "Включить на этом сайте"
+  },
+  "reloadPrompt": {
+    "message": "Обновите вкладку для применения изменений"
+  },
+  "reloadButton": {
+    "message": "Обновить"
+  },
+  "categoriesTitle": {
+    "message": "Категории фильтров"
+  },
+  "catAds": {
+    "message": "Реклама и баннеры"
+  },
+  "catAdsDesc": {
+    "message": "Рекламные сети, баннеры, попандеры и видеореклама"
+  },
+  "catTrackers": {
+    "message": "Трекеры и аналитика"
+  },
+  "catTrackersDesc": {
+    "message": "Счётчики, веб-аналитика, запись сессий и пиксели"
+  },
+  "catSocial": {
+    "message": "Виджеты соцсетей"
+  },
+  "catSocialDesc": {
+    "message": "Кнопки «Поделиться» и трекинговые скрипты соцсетей"
+  },
+  "catAnnoyances": {
+    "message": "Cookie-баннеры и раздражители"
+  },
+  "catAnnoyancesDesc": {
+    "message": "Окна согласия с cookie, запросы уведомлений и оверлеи"
+  },
+  "openSettings": {
+    "message": "Настройки и свои фильтры"
+  },
+  "optionsTitle": {
+    "message": "CleanPage AdBlock - Настройки"
+  },
+  "optionsSubtitle": {
+    "message": "Вся фильтрация выполняется локально в браузере, без отправки данных."
+  },
+  "sectionGeneral": {
+    "message": "Основные"
+  },
+  "toggleGlobal": {
+    "message": "Включить CleanPage AdBlock"
+  },
+  "toggleCosmetic": {
+    "message": "Косметическая фильтрация"
+  },
+  "toggleCosmeticDesc": {
+    "message": "Скрывать пустые рекламные блоки и баннеры в разметке страниц"
+  },
+  "toggleBadge": {
+    "message": "Показывать счётчик на иконке"
+  },
+  "toggleBadgeDesc": {
+    "message": "Отображать число заблокированных запросов на значке расширения"
+  },
+  "sectionCategories": {
+    "message": "Встроенные списки фильтров"
+  },
+  "sectionAllowlist": {
+    "message": "Доверенные сайты (белый список)"
+  },
+  "allowlistDesc": {
+    "message": "На этих доменах и их поддоменах CleanPage AdBlock не блокирует контент."
+  },
+  "allowlistPlaceholder": {
+    "message": "example.com"
+  },
+  "addButton": {
+    "message": "Добавить"
+  },
+  "removeButton": {
+    "message": "Удалить"
+  },
+  "emptyAllowlist": {
+    "message": "Список доверенных сайтов пуст."
+  },
+  "sectionCustomDomains": {
+    "message": "Свои заблокированные домены"
+  },
+  "customDomainsDesc": {
+    "message": "Полная блокировка сетевых запросов к указанным доменам."
+  },
+  "customDomainsPlaceholder": {
+    "message": "ads.example.com"
+  },
+  "emptyCustomDomains": {
+    "message": "Свои домены для блокировки ещё не добавлены."
+  },
+  "sectionCustomSelectors": {
+    "message": "Свои CSS-селекторы"
+  },
+  "customSelectorsDesc": {
+    "message": "Скрытие элементов на страницах (по одному CSS-селектору на строку)."
+  },
+  "customSelectorsPlaceholder": {
+    "message": ".promo-banner\n#sponsored-sidebar"
+  },
+  "saveSelectors": {
+    "message": "Сохранить селекторы"
+  },
+  "sectionBackup": {
+    "message": "Резервная копия и сброс"
+  },
+  "exportSettings": {
+    "message": "Экспорт JSON"
+  },
+  "importSettings": {
+    "message": "Импорт JSON"
+  },
+  "resetSettings": {
+    "message": "Сбросить настройки"
+  },
+  "msgSaved": {
+    "message": "Сохранено"
+  },
+  "msgInvalidDomain": {
+    "message": "Введите корректный домен, например example.com"
+  },
+  "msgDuplicateDomain": {
+    "message": "Этот домен уже есть в списке"
+  },
+  "msgImported": {
+    "message": "Настройки успешно импортированы"
+  },
+  "msgImportError": {
+    "message": "Некорректный файл настроек"
+  },
+  "msgResetConfirm": {
+    "message": "Сбросить все настройки и пользовательские списки CleanPage AdBlock?"
+  },
+  "msgResetDone": {
+    "message": "Настройки сброшены по умолчанию"
+  },
+  "rulesCountLabel": {
+    "message": "Активных правил"
+  }
+}

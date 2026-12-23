@@ -1,0 +1,57 @@
+/* CleanPage AdBlock - Cosmetic Filtering Stylesheet
+   Rules only activate when content.js sets data-cleanpage-cosmetic="on" on <html>. */
+
+html[data-cleanpage-cosmetic="on"] ins.adsbygoogle,
+html[data-cleanpage-cosmetic="on"] .adsbygoogle,
+html[data-cleanpage-cosmetic="on"] [id^="google_ads_iframe"],
+html[data-cleanpage-cosmetic="on"] [id^="div-gpt-ad"],
+html[data-cleanpage-cosmetic="on"] [id^="yandex_rtb_"],
+html[data-cleanpage-cosmetic="on"] [id^="yandex_ad_"],
+html[data-cleanpage-cosmetic="on"] .yandex-rtb,
+html[data-cleanpage-cosmetic="on"] .ya-rtb,
+html[data-cleanpage-cosmetic="on"] [data-ad-slot],
+html[data-cleanpage-cosmetic="on"] [data-ad-client],
+html[data-cleanpage-cosmetic="on"] [data-ad-unit],
+html[data-cleanpage-cosmetic="on"] [data-google-query-id],
+html[data-cleanpage-cosmetic="on"] .ad-banner,
+html[data-cleanpage-cosmetic="on"] .ad-container,
+html[data-cleanpage-cosmetic="on"] .ad-wrapper,
+html[data-cleanpage-cosmetic="on"] .ad-slot,
+html[data-cleanpage-cosmetic="on"] .ad-placeholder,
+html[data-cleanpage-cosmetic="on"] .adsbox,
+html[data-cleanpage-cosmetic="on"] .advert-banner,
+html[data-cleanpage-cosmetic="on"] .advertisement-box,
+html[data-cleanpage-cosmetic="on"] .sponsored-ad,
+html[data-cleanpage-cosmetic="on"] .taboola-container,
+html[data-cleanpage-cosmetic="on"] #taboola-below-article-thumbnails,
+html[data-cleanpage-cosmetic="on"] .OUTBRAIN,
+html[data-cleanpage-cosmetic="on"] .mgbox,
+html[data-cleanpage-cosmetic="on"] [id^="M"][id*="ScriptRoot"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="doubleclick.net"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="googlesyndication.com"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="adnxs.com"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="criteo.com"],
+html[data-cleanpage-cosmetic="on"] iframe[src*="an.yandex.ru"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Cookie banners & annoyances (only when annoyances category + cosmetic filtering are active) */
+html[data-cleanpage-annoyances="on"] #onetrust-consent-sdk,
+html[data-cleanpage-annoyances="on"] #CybotCookiebotDialog,
+html[data-cleanpage-annoyances="on"] #CybotCookiebotDialogBodyUnderlay,
+html[data-cleanpage-annoyances="on"] .qc-cmp2-container,
+html[data-cleanpage-annoyances="on"] #truste-consent-track,
+html[data-cleanpage-annoyances="on"] .cc-window.cc-banner,
+html[data-cleanpage-annoyances="on"] #cookie-law-info-bar,
+html[data-cleanpage-annoyances="on"] .cookie-consent-banner,
+html[data-cleanpage-annoyances="on"] .cookie-notice-container,
+html[data-cleanpage-annoyances="on"] #didomi-host,
+html[data-cleanpage-annoyances="on"] .osano-cm-window {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

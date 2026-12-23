@@ -1,0 +1,176 @@
+{
+  "extName": {
+    "message": "CleanPage AdBlock"
+  },
+  "extDescription": {
+    "message": "Fast, privacy-first ad and tracker blocker for Chrome. Blocks banners, popups, trackers, and cookie prompts locally."
+  },
+  "statusProtected": {
+    "message": "Protection active"
+  },
+  "statusPaused": {
+    "message": "Protection paused"
+  },
+  "statusSiteAllowed": {
+    "message": "Paused on this site"
+  },
+  "statNetworkLabel": {
+    "message": "Requests blocked"
+  },
+  "statCosmeticLabel": {
+    "message": "Elements hidden"
+  },
+  "currentSiteLabel": {
+    "message": "Current site"
+  },
+  "unsupportedPage": {
+    "message": "Browser internal page"
+  },
+  "pauseOnSite": {
+    "message": "Pause on this site"
+  },
+  "resumeOnSite": {
+    "message": "Resume on this site"
+  },
+  "reloadPrompt": {
+    "message": "Reload tab to apply changes"
+  },
+  "reloadButton": {
+    "message": "Reload"
+  },
+  "categoriesTitle": {
+    "message": "Filter categories"
+  },
+  "catAds": {
+    "message": "Ads & Banners"
+  },
+  "catAdsDesc": {
+    "message": "Ad networks, banners, pop-unders, video ad servers"
+  },
+  "catTrackers": {
+    "message": "Trackers & Analytics"
+  },
+  "catTrackersDesc": {
+    "message": "Analytics scripts, session replay, tracking pixels"
+  },
+  "catSocial": {
+    "message": "Social Widgets"
+  },
+  "catSocialDesc": {
+    "message": "Social tracking buttons, embedded share pixels"
+  },
+  "catAnnoyances": {
+    "message": "Cookie Banners & Annoyances"
+  },
+  "catAnnoyancesDesc": {
+    "message": "Consent popups, push prompts, floating overlays"
+  },
+  "openSettings": {
+    "message": "Settings & custom filters"
+  },
+  "optionsTitle": {
+    "message": "CleanPage AdBlock - Settings"
+  },
+  "optionsSubtitle": {
+    "message": "All filtering runs 100% locally in your browser with zero telemetry."
+  },
+  "sectionGeneral": {
+    "message": "General"
+  },
+  "toggleGlobal": {
+    "message": "Enable CleanPage AdBlock"
+  },
+  "toggleCosmetic": {
+    "message": "Cosmetic filtering"
+  },
+  "toggleCosmeticDesc": {
+    "message": "Hide leftover ad containers and empty placeholders on web pages"
+  },
+  "toggleBadge": {
+    "message": "Show blocked counter on icon"
+  },
+  "toggleBadgeDesc": {
+    "message": "Display blocked request count for the active tab on the toolbar badge"
+  },
+  "sectionCategories": {
+    "message": "Built-in Filter Lists"
+  },
+  "sectionAllowlist": {
+    "message": "Trusted Sites (Allowlist)"
+  },
+  "allowlistDesc": {
+    "message": "CleanPage AdBlock is paused on these domains and their subdomains."
+  },
+  "allowlistPlaceholder": {
+    "message": "example.com"
+  },
+  "addButton": {
+    "message": "Add"
+  },
+  "removeButton": {
+    "message": "Remove"
+  },
+  "emptyAllowlist": {
+    "message": "No trusted sites added yet."
+  },
+  "sectionCustomDomains": {
+    "message": "Custom Blocked Domains"
+  },
+  "customDomainsDesc": {
+    "message": "Block all network requests to specific domains you enter below."
+  },
+  "customDomainsPlaceholder": {
+    "message": "ads.example.com"
+  },
+  "emptyCustomDomains": {
+    "message": "No custom blocked domains added yet."
+  },
+  "sectionCustomSelectors": {
+    "message": "Custom CSS Selectors"
+  },
+  "customSelectorsDesc": {
+    "message": "Hide specific page elements globally (one valid CSS selector per line)."
+  },
+  "customSelectorsPlaceholder": {
+    "message": ".promo-banner\n#sponsored-sidebar"
+  },
+  "saveSelectors": {
+    "message": "Save selectors"
+  },
+  "sectionBackup": {
+    "message": "Backup & Reset"
+  },
+  "exportSettings": {
+    "message": "Export JSON"
+  },
+  "importSettings": {
+    "message": "Import JSON"
+  },
+  "resetSettings": {
+    "message": "Reset to defaults"
+  },
+  "msgSaved": {
+    "message": "Saved"
+  },
+  "msgInvalidDomain": {
+    "message": "Enter a valid domain name, e.g. example.com"
+  },
+  "msgDuplicateDomain": {
+    "message": "This domain is already in the list"
+  },
+  "msgImported": {
+    "message": "Settings imported successfully"
+  },
+  "msgImportError": {
+    "message": "Invalid settings file"
+  },
+  "msgResetConfirm": {
+    "message": "Reset all CleanPage AdBlock settings and custom lists to defaults?"
+  },
+  "msgResetDone": {
+    "message": "Settings reset to defaults"
+  },
+  "rulesCountLabel": {
+    "message": "Active rules"
+  }
+}

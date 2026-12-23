@@ -1,0 +1,17 @@
+[
+  { "id": 4001, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||cdn.cookielaw.org^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4002, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||consent.cookiebot.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "sub_frame", "xmlhttprequest", "other"] } },
+  { "id": 4003, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||consent.trustarc.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "sub_frame", "xmlhttprequest", "other"] } },
+  { "id": 4004, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||quantcast.mgr.consensu.org^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4005, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sdk.privacy-center.org^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4006, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||cmp.osano.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4007, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||cdn.privacy-mgmt.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4008, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||onesignal.com^", "domainType": "thirdParty", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "other"] } },
+  { "id": 4009, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||pushwoosh.com^", "domainType": "thirdParty", "resourceTypes": ["script", "xmlhttprequest", "other"] } },
+  { "id": 4010, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||gravitec.net^", "domainType": "thirdParty", "resourceTypes": ["script", "xmlhttprequest", "other"] } },
+  { "id": 4011, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sendpulse.com/js/push/^", "domainType": "thirdParty", "resourceTypes": ["script", "xmlhttprequest", "other"] } },
+  { "id": 4012, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||optinmonster.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4013, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sumome.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4014, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||privy.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } },
+  { "id": 4015, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||hellobar.com^", "domainType": "thirdParty", "resourceTypes": ["script", "stylesheet", "xmlhttprequest", "other"] } }
+]

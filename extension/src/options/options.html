@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="optionsTitle">CleanPage AdBlock - Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="page-header">
+        <div class="brand">
+          <div class="logo-shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+              <path
+                d="M12 2.5L4.5 5.5V11.2C4.5 16.2 7.7 20.5 12 22C16.3 20.5 19.5 16.2 19.5 11.2V5.5L12 2.5Z"
+                fill="currentColor"
+                opacity="0.18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8.8 12.2L11 14.4L15.6 9.6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 data-i18n="optionsTitle">CleanPage AdBlock - Settings</h1>
+            <p class="subtitle" data-i18n="optionsSubtitle">
+              All filtering runs 100% locally in your browser with zero telemetry.
+            </p>
+          </div>
+        </div>
+        <div class="pill" id="rulesSummary"></div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2 data-i18n="sectionGeneral">General</h2>
+          <div class="setting-list">
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="toggleGlobal">
+                  Enable CleanPage AdBlock
+                </div>
+              </div>
+              <input type="checkbox" id="toggleGlobal" class="switch" />
+            </label>
+
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="toggleCosmetic">
+                  Cosmetic filtering
+                </div>
+                <div class="setting-desc" data-i18n="toggleCosmeticDesc">
+                  Hide leftover ad containers and empty placeholders on web pages
+                </div>
+              </div>
+              <input type="checkbox" id="toggleCosmetic" class="switch" />
+            </label>
+
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="toggleBadge">
+                  Show blocked counter on icon
+                </div>
+                <div class="setting-desc" data-i18n="toggleBadgeDesc">
+                  Display blocked request count for the active tab on the toolbar badge
+                </div>
+              </div>
+              <input type="checkbox" id="toggleBadge" class="switch" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="sectionCategories">Built-in Filter Lists</h2>
+          <div class="setting-list">
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="catAds">
+                  Ads &amp; Banners
+                </div>
+                <div class="setting-desc" data-i18n="catAdsDesc">
+                  Ad networks, banners, pop-unders, video ad servers
+                </div>
+              </div>
+              <input type="checkbox" class="switch" data-category="ads" />
+            </label>
+
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="catTrackers">
+                  Trackers &amp; Analytics
+                </div>
+                <div class="setting-desc" data-i18n="catTrackersDesc">
+                  Analytics scripts, session replay, tracking pixels
+                </div>
+              </div>
+              <input type="checkbox" class="switch" data-category="trackers" />
+            </label>
+
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="catSocial">
+                  Social Widgets
+                </div>
+                <div class="setting-desc" data-i18n="catSocialDesc">
+                  Social tracking buttons, embedded share pixels
+                </div>
+              </div>
+              <input type="checkbox" class="switch" data-category="social" />
+            </label>
+
+            <label class="setting-row">
+              <div>
+                <div class="setting-title" data-i18n="catAnnoyances">
+                  Cookie Banners &amp; Annoyances
+                </div>
+                <div class="setting-desc" data-i18n="catAnnoyancesDesc">
+                  Consent popups, push prompts, floating overlays
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                class="switch"
+                data-category="annoyances"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="sectionAllowlist">Trusted Sites (Allowlist)</h2>
+          <p class="card-desc" data-i18n="allowlistDesc">
+            CleanPage AdBlock is paused on these domains and their subdomains.
+          </p>
+          <form class="inline-form" id="allowlistForm">
+            <input
+              type="text"
+              id="allowlistInput"
+              data-i18n-placeholder="allowlistPlaceholder"
+              placeholder="example.com"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" data-i18n="addButton">
+              Add
+            </button>
+          </form>
+          <ul class="chip-list" id="allowlistItems"></ul>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="sectionCustomDomains">Custom Blocked Domains</h2>
+          <p class="card-desc" data-i18n="customDomainsDesc">
+            Block all network requests to specific domains you enter below.
+          </p>
+          <form class="inline-form" id="customDomainsForm">
+            <input
+              type="text"
+              id="customDomainsInput"
+              data-i18n-placeholder="customDomainsPlaceholder"
+              placeholder="ads.example.com"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" data-i18n="addButton">
+              Add
+            </button>
+          </form>
+          <ul class="chip-list" id="customDomainsItems"></ul>
+        </section>
+
+        <section class="card card-wide">
+          <h2 data-i18n="sectionCustomSelectors">Custom CSS Selectors</h2>
+          <p class="card-desc" data-i18n="customSelectorsDesc">
+            Hide specific page elements globally (one valid CSS selector per line).
+          </p>
+          <textarea
+            id="customSelectorsInput"
+            rows="5"
+            data-i18n-placeholder="customSelectorsPlaceholder"
+            placeholder=".promo-banner&#10;#sponsored-sidebar"
+            spellcheck="false"
+          ></textarea>
+          <div class="actions-row">
+            <button
+              type="button"
+              id="saveSelectorsBtn"
+              class="btn btn-primary"
+              data-i18n="saveSelectors"
+            >
+              Save selectors
+            </button>
+          </div>
+        </section>
+
+        <section class="card card-wide">
+          <h2 data-i18n="sectionBackup">Backup &amp; Reset</h2>
+          <div class="actions-row">
+            <button
+              type="button"
+              id="exportBtn"
+              class="btn btn-secondary"
+              data-i18n="exportSettings"
+            >
+              Export JSON
+            </button>
+            <button
+              type="button"
+              id="importBtn"
+              class="btn btn-secondary"
+              data-i18n="importSettings"
+            >
+              Import JSON
+            </button>
+            <input
+              type="file"
+              id="importFile"
+              accept="application/json,.json"
+              hidden
+            />
+            <button
+              type="button"
+              id="resetBtn"
+              class="btn btn-danger"
+              data-i18n="resetSettings"
+            >
+              Reset to defaults
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
