@@ -1,0 +1,21 @@
+{
+  "name": "CleanPage AdBlock",
+  "short_name": "CleanPage",
+  "description": "Lightweight, 100% local Chrome Manifest V3 ad and tracker blocker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#22272e",
+  "theme_color": "#1c2128",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

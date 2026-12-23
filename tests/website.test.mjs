@@ -26,12 +26,22 @@ test("website contains all required Primer files and no leftover variants folder
 
   for (const rel of [
     ...ALL_HTML,
+    "favicon.ico",
+    "site.webmanifest",
     "vendor/primer.css",
     "custom.css",
     "app.js",
     "robots.txt",
     "sitemap.xml",
+    "humans.txt",
+    "_headers",
+    ".well-known/security.txt",
     "assets/favicon.svg",
+    "assets/favicon-16x16.png",
+    "assets/favicon-32x32.png",
+    "assets/apple-touch-icon.png",
+    "assets/icon-192.png",
+    "assets/icon-512.png",
     "assets/logo-128.png",
     "assets/screenshot-popup.png",
     "assets/screenshot-options.png",
@@ -43,6 +53,12 @@ test("website contains all required Primer files and no leftover variants folder
       `Missing website file: ${rel}`
     );
   }
+
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(WEBSITE_DIR, "site.webmanifest"), "utf8")
+  );
+  assert.equal(manifest.name, "CleanPage AdBlock");
+  assert.equal(Array.isArray(manifest.icons) && manifest.icons.length >= 2, true);
 });
 
 test("website HTML pages are English-only, have no long dashes, and load no external scripts", () => {

@@ -37,6 +37,24 @@ main {
   flex: 1;
 }
 
+.cp-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: var(--gh-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cp-skip-link:focus {
+  left: 12px;
+}
+
 /* Consistent shell width across header, main, and footer */
 .cp-shell {
   width: 100%;

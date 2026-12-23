@@ -1,0 +1,8 @@
+/* TEAM */
+Product: CleanPage AdBlock
+Site: https://cleanpage.isavin.dev
+Contact: isavin.dev@gmail.com
+
+/* SITE */
+Standards: HTML5, CSS3, GitHub Primer Dark Dimmed
+Privacy: Zero analytics, zero cookies, zero external requests

@@ -232,6 +232,8 @@ function renderOverviewView(isActive) {
                 <div>
                   <img
                     src="assets/screenshot-popup.png"
+                    width="1280"
+                    height="800"
                     alt="CleanPage AdBlock popup"
                     class="cp-shot mb-2"
                     loading="eager"
@@ -243,6 +245,8 @@ function renderOverviewView(isActive) {
                 <div>
                   <img
                     src="assets/screenshot-options.png"
+                    width="1280"
+                    height="800"
                     alt="CleanPage AdBlock settings page"
                     class="cp-shot mb-2"
                     loading="eager"
@@ -480,7 +484,46 @@ function renderFooter() {
     </footer>`;
 }
 
+function renderCommonHeadIcons() {
+  return `<link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href="vendor/primer.css" as="style" />
+    <link rel="stylesheet" href="vendor/primer.css" />
+    <link rel="stylesheet" href="custom.css" />`;
+}
+
+function renderStructuredData() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "CleanPage AdBlock",
+    applicationCategory: "BrowserApplication",
+    operatingSystem: "Chrome",
+    softwareVersion: "1.0.0",
+    url: "https://cleanpage.isavin.dev/",
+    description:
+      "Lightweight, 100% local ad and tracker blocker for Google Chrome built natively on Manifest V3 declarativeNetRequest.",
+    license: "https://opensource.org/licenses/MIT",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    author: {
+      "@type": "Person",
+      name: "CleanPage AdBlock Developer",
+      email: "mailto:isavin.dev@gmail.com",
+    },
+  };
+  return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+}
+
 function renderPage(route) {
+  const jsonLd = route.id === "overview" ? `\n    ${renderStructuredData()}` : "";
   return `<!DOCTYPE html>
 <html lang="en" data-color-mode="dark" data-dark-theme="dark_dimmed">
   <head>
@@ -488,23 +531,31 @@ function renderPage(route) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1c2128" />
+    <meta name="robots" content="index, follow" />
     <title>${route.title}</title>
     <meta name="description" content="${route.description}" />
     <link rel="canonical" href="${route.canonical}" />
+    <meta property="og:site_name" content="CleanPage AdBlock" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="${route.title}" />
     <meta property="og:description" content="${route.description}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${route.canonical}" />
     <meta property="og:image" content="https://cleanpage.isavin.dev/assets/og-cover.png" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="apple-touch-icon" href="assets/logo-128.png" />
-    <link rel="stylesheet" href="vendor/primer.css" />
-    <link rel="stylesheet" href="custom.css" />
+    <meta property="og:image:width" content="1400" />
+    <meta property="og:image:height" content="560" />
+    <meta property="og:image:alt" content="CleanPage AdBlock Chrome extension preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${route.title}" />
+    <meta name="twitter:description" content="${route.description}" />
+    <meta name="twitter:image" content="https://cleanpage.isavin.dev/assets/og-cover.png" />
+    ${renderCommonHeadIcons()}${jsonLd}
   </head>
   <body class="color-bg-default color-fg-default">
+    <a class="cp-skip-link" href="#main-content">Skip to main content</a>
     ${renderHeader(route.id)}
 
-    <main class="cp-shell cp-main">
+    <main id="main-content" class="cp-shell cp-main">
       ${renderSubhead()}
 
       <div class="cp-layout">
@@ -534,15 +585,15 @@ function renderNotFoundPage() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1c2128" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>404 - CleanPage AdBlock</title>
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="vendor/primer.css" />
-    <link rel="stylesheet" href="custom.css" />
+    ${renderCommonHeadIcons()}
   </head>
   <body class="color-bg-default color-fg-default">
+    <a class="cp-skip-link" href="#main-content">Skip to main content</a>
     ${renderHeader("")}
 
-    <main class="cp-shell cp-main">
+    <main id="main-content" class="cp-shell cp-main">
       <div class="Box p-5 text-center">
         <h1 class="f2 color-fg-default mb-2">404 - Page not found</h1>
         <p class="color-fg-muted mb-4">The page you requested does not exist on cleanpage.isavin.dev.</p>

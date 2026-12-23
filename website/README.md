@@ -22,6 +22,7 @@ Serve the contents of this `website/` directory directly as static files (Nginx,
 - Index file: `index.html`
 - Custom 404 page: `404.html`
 - HTTPS enabled on `cleanpage.isavin.dev`
+- Includes `favicon.ico`, `site.webmanifest`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`, `humans.txt`, Open Graph/Twitter cards, JSON-LD, and `_headers` (for Cloudflare Pages/Netlify; mirror the same CSP and security headers in Nginx/Caddy if self-hosted).
 - No server-side runtime or environment variables required.
 
 ## Post-Publication Placeholders
