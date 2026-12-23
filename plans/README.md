@@ -7,7 +7,7 @@
 
 | # | План | Статус | Приоритет | Оценка | Цель |
 |---|---|---|---|---|---|
-| 1 | [01-ci-repo-hygiene.md](01-ci-repo-hygiene.md) | Выполнен (`homepage_url` → `v1.1.0`) | Высокий | 1–2 ч | GitHub Actions CI, авторелизы ZIP, шаблоны Issues, порядок в `README.md` и `docs/` |
+| 1 | [01-ci-repo-hygiene.md](archive/01-ci-repo-hygiene.md) | В архиве (`homepage_url` → `v1.1.0`) | Высокий | 1–2 ч | GitHub Actions CI, авторелизы ZIP, шаблоны Issues, порядок в `README.md` и `docs/` |
 | 2 | [02-multi-browser-publishing.md](02-multi-browser-publishing.md) | Не начат | Высокий | 2–4 ч | Бесплатная публикация в Microsoft Edge Add-ons и адаптация сборки под Firefox AMO |
 | 3 | [03-filter-lists-expansion.md](03-filter-lists-expansion.md) | Не начат | Средний | 3–5 ч | Расширение статических DNR-правил и косметических фильтров к релизу `v1.1.0` |
 | 4 | [04-element-picker.md](04-element-picker.md) | Не начат | Средний | 4–6 ч | Интерактивная «пипетка» (Element Picker) для скрытия любых блоков на странице в 1 клик |
