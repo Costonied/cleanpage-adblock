@@ -1,0 +1,65 @@
+name: Missed Ad / Tracker / Cookie Banner
+description: Report an unblocked advertisement, tracker, popup, or cookie consent overlay.
+title: "[Missed Ad]: "
+labels:
+  - filter-list
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve CleanPage AdBlock filter lists!
+        Please provide the page details below so the missed element can be reproduced and blocked.
+
+  - type: input
+    id: url
+    attributes:
+      label: Website URL
+      description: Full URL (or domain) where the ad, tracker, or banner appeared.
+      placeholder: https://example.com/article
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Problem Type
+      description: Select the category that best describes the missed item.
+      options:
+        - Banner / display ad
+        - Popup / pop-under / redirect
+        - Cookie banner / consent overlay
+        - Video ad
+        - Tracker / analytics script
+        - Social widget
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Enabled Filter Categories
+      description: Check the filter categories currently enabled in your CleanPage AdBlock popup.
+      options:
+        - label: Ads & Banners (ads)
+        - label: Trackers & Analytics (trackers)
+        - label: Cookie Banners & Annoyances (annoyances)
+        - label: Social Widgets (social)
+
+  - type: input
+    id: versions
+    attributes:
+      label: Chrome and CleanPage Version
+      description: Example - Chrome 130, CleanPage 1.0.0
+      placeholder: Chrome 130 / CleanPage 1.0.0
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Description and Screenshot
+      description: Describe where the element appears on the page (top banner, sidebar, modal, etc.). You can drag and drop a screenshot directly into this box.
+      placeholder: Top sticky banner stays visible after scrolling...
+    validations:
+      required: true

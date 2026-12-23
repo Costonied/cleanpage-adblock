@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify tag matches package.json and extension/manifest.json
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p 'JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).version')"
+          MANIFEST_VERSION="$(node -p 'JSON.parse(require("node:fs").readFileSync("extension/manifest.json", "utf8")).version')"
+          echo "Tag: $TAG_VERSION | package.json: $PKG_VERSION | extension/manifest.json: $MANIFEST_VERSION"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ] || [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "::error::Version mismatch: tag=$GITHUB_REF_NAME, package.json=$PKG_VERSION, extension/manifest.json=$MANIFEST_VERSION"
+            exit 1
+          fi
+
+      - name: Run checks and build release package
+        run: npm run check && npm run build
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/cleanpage-adblock-v*.zip
+          generate_release_notes: true

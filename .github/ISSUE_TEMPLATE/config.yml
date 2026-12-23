@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support & Troubleshooting
+    url: https://cleanpage.isavin.dev/support.html
+    about: Read setup tips, allowlist instructions, custom filter guides, and developer contact info.
+  - name: Security Vulnerability Disclosure
+    url: https://cleanpage.isavin.dev/.well-known/security.txt
+    about: Report security issues privately via the contact listed in security.txt (isavin.dev@gmail.com) instead of opening a public issue.

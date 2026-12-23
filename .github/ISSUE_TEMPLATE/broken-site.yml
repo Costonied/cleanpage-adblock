@@ -1,0 +1,69 @@
+name: Broken Site / False Positive
+description: Report a website whose layout or functionality breaks while CleanPage AdBlock is active.
+title: "[Broken Site]: "
+labels:
+  - broken-site
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry that a site did not work as expected!
+        Before submitting, try clicking **Pause on this site** in the CleanPage popup and reloading the page to confirm whether CleanPage caused the issue.
+
+  - type: input
+    id: url
+    attributes:
+      label: Website URL
+      description: Full URL (or domain) where the issue occurs.
+      placeholder: https://example.com/page
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-is-broken
+    attributes:
+      label: What Is Broken?
+      description: Describe what fails to load or work (video player, login form, images, checkout button, scroll lock, etc.). Screenshots are welcome.
+      placeholder: The embedded video player stays blank when clicking Play...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pause-helps
+    attributes:
+      label: Does "Pause on this site" fix the issue?
+      description: Open the CleanPage popup, click "Pause on this site", and reload the tab.
+      options:
+        - Yes, pausing fixes it
+        - No, still broken even when paused
+        - Haven't tried yet
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Enabled Filter Categories
+      description: Check the filter categories currently enabled in your CleanPage AdBlock popup.
+      options:
+        - label: Ads & Banners (ads)
+        - label: Trackers & Analytics (trackers)
+        - label: Cookie Banners & Annoyances (annoyances)
+        - label: Social Widgets (social)
+
+  - type: input
+    id: versions
+    attributes:
+      label: Chrome and CleanPage Version
+      description: Specify your Chrome version and CleanPage AdBlock version (from chrome://extensions).
+      placeholder: Chrome 130 / CleanPage 1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra-context
+    attributes:
+      label: Additional Context
+      description: Custom blocked domains, custom CSS selectors, or console errors (optional).
+    validations:
+      required: false

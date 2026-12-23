@@ -5,16 +5,16 @@
 
 ## Обзор направлений
 
-| # | План | Приоритет | Оценка | Цель |
-|---|---|---|---|---|
-| 1 | [01-ci-repo-hygiene.md](01-ci-repo-hygiene.md) | Высокий | 1–2 ч | GitHub Actions CI, авторелизы ZIP, шаблоны Issues, порядок в `README.md` и `docs/` |
-| 2 | [02-multi-browser-publishing.md](02-multi-browser-publishing.md) | Высокий | 2–4 ч | Бесплатная публикация в Microsoft Edge Add-ons и адаптация сборки под Firefox AMO |
-| 3 | [03-filter-lists-expansion.md](03-filter-lists-expansion.md) | Средний | 3–5 ч | Расширение статических DNR-правил и косметических фильтров к релизу `v1.1.0` |
-| 4 | [04-element-picker.md](04-element-picker.md) | Средний | 4–6 ч | Интерактивная «пипетка» (Element Picker) для скрытия любых блоков на странице в 1 клик |
+| # | План | Статус | Приоритет | Оценка | Цель |
+|---|---|---|---|---|---|
+| 1 | [01-ci-repo-hygiene.md](01-ci-repo-hygiene.md) | Выполнен (`homepage_url` → `v1.1.0`) | Высокий | 1–2 ч | GitHub Actions CI, авторелизы ZIP, шаблоны Issues, порядок в `README.md` и `docs/` |
+| 2 | [02-multi-browser-publishing.md](02-multi-browser-publishing.md) | Не начат | Высокий | 2–4 ч | Бесплатная публикация в Microsoft Edge Add-ons и адаптация сборки под Firefox AMO |
+| 3 | [03-filter-lists-expansion.md](03-filter-lists-expansion.md) | Не начат | Средний | 3–5 ч | Расширение статических DNR-правил и косметических фильтров к релизу `v1.1.0` |
+| 4 | [04-element-picker.md](04-element-picker.md) | Не начат | Средний | 4–6 ч | Интерактивная «пипетка» (Element Picker) для скрытия любых блоков на странице в 1 клик |
 
 ## Рекомендуемый порядок
 
-1. **Сразу (пока идёт ревью в CWS):** выполнить план **#1** (CI, шаблоны репортов, уборка дубля `privacy-policy.html`).
+1. **Сразу (пока идёт ревью в CWS):** выполнить план **#1** (CI, шаблоны репортов, уборка дубля `privacy-policy.html`) — **выполнено** (`homepage_url` перенесён в `v1.1.0`).
 2. **Сразу после одобрения в CWS (или параллельно):** выполнить первую часть плана **#2** — загрузить готовый `v1.0.0` в **Microsoft Edge Add-ons** (без изменений кода).
 3. **Релиз `v1.1.0`:** выполнить планы **#3** (усиленные фильтры + `homepage_url` в `manifest.json`) и **#4** (Element Picker), затем обновить пакет в CWS, Edge и (по плану **#2**) выпустить сборку для Firefox.
 

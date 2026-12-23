@@ -1,0 +1,37 @@
+name: Feature Request
+description: Suggest a new capability or enhancement for CleanPage AdBlock.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CleanPage AdBlock is built around Manifest V3 (`declarativeNetRequest`) and a strict 100% local, zero-telemetry design.
+        Share your idea below!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow or problem would this feature solve?
+      placeholder: I often want to hide a specific page element without manually writing CSS selectors...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working.
+      placeholder: Add a button in the popup that lets me click an element on the page to generate a custom CSS selector...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or Additional Context
+      description: Any alternative workarounds, mockups, or references (optional).
+    validations:
+      required: false

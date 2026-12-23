@@ -129,3 +129,16 @@ test("website internal href/src references resolve to existing files", () => {
     }
   }
 });
+
+test("legacy docs/privacy-policy.html redirects cleanly to privacy.html", () => {
+  const redirectPath = path.join(WEBSITE_DIR, "privacy-policy.html");
+  assert.equal(fs.existsSync(redirectPath), true, "Missing docs/privacy-policy.html redirect");
+
+  const html = fs.readFileSync(redirectPath, "utf8");
+  assert.equal(/[А-Яа-яЁё]/.test(html), false, "Unexpected Cyrillic text found in docs/privacy-policy.html");
+  assert.equal(/[–—]/.test(html), false, "Found en-dash or em-dash in docs/privacy-policy.html");
+  assert.equal(/<script\b/i.test(html), false, "Scripts are not allowed in docs/privacy-policy.html");
+  assert.match(html, /<meta\s+http-equiv="refresh"\s+content="0;\s*url=privacy\.html"/i);
+  assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/cleanpage\.isavin\.dev\/privacy\.html"/i);
+  assert.match(html, /<a\s+href="privacy\.html">/i);
+});

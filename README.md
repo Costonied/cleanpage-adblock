@@ -1,6 +1,22 @@
 # CleanPage AdBlock
 
+[![CI](https://github.com/Costonied/cleanpage-adblock/actions/workflows/ci.yml/badge.svg)](https://github.com/Costonied/cleanpage-adblock/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-1.0.0-brightgreen.svg)](package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-CleanPage%20AdBlock-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/joddhdppmoehkliekeoehkgkmellgeei)
+
 Быстрый и приватный блокировщик рекламы и трекеров для Google Chrome на базе **Manifest V3** (`declarativeNetRequest`).
+
+- **Сайт:** https://cleanpage.isavin.dev/
+- **Chrome Web Store:** https://chromewebstore.google.com/detail/joddhdppmoehkliekeoehkgkmellgeei
+- **Политика конфиденциальности:** https://cleanpage.isavin.dev/privacy.html
+- **Поддержка:** https://cleanpage.isavin.dev/support.html
+
+## Интерфейс
+
+| Popup-панель | Страница настроек |
+| --- | --- |
+| ![CleanPage AdBlock Popup](store-assets/screenshot-1-popup-1280x800.png) | ![CleanPage AdBlock Settings](store-assets/screenshot-2-options-1280x800.png) |
 
 ## Возможности
 
@@ -33,7 +49,7 @@
 - `store-assets/` - готовые иконки, промо-плитки, скриншоты (`1280x800`), тексты карточки и ответы для Privacy Practices
 - `docs/` - готовый статический сайт для GitHub Pages на `cleanpage.isavin.dev` (главная, Privacy Policy, Support, Terms of Use, 404)
 - `CHROME_WEB_STORE.md` - пошаговое руководство публикации в Chrome Web Store
-- `PRIVACY_POLICY.md` и `docs/privacy-policy.html` - политика конфиденциальности
+- `PRIVACY_POLICY.md` и `docs/privacy.html` - политика конфиденциальности (плюс редирект со старого пути `docs/privacy-policy.html`)
 
 ## Команды
 

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run extension validation and tests
+        run: npm run check
+
+      - name: Verify website HTML is in sync with generator
+        run: npm run build:website && git diff --exit-code docs/
+
+      - name: Build release ZIP and verify contents
+        run: |
+          npm run build
+          ZIP_FILES=(dist/cleanpage-adblock-v*.zip)
+          if [ "${#ZIP_FILES[@]}" -ne 1 ] || [ ! -f "${ZIP_FILES[0]}" ]; then
+            echo "::error::Expected exactly one built ZIP archive in dist/"
+            exit 1
+          fi
+          ZIP_PATH="${ZIP_FILES[0]}"
+          echo "Inspecting archive: $ZIP_PATH"
+          LISTING="$(unzip -l "$ZIP_PATH")"
+          echo "$LISTING"
+          if ! printf '%s\n' "$LISTING" | grep -Eq '[[:space:]]manifest\.json$'; then
+            echo "::error::manifest.json not found at the root of $ZIP_PATH"
+            exit 1
+          fi
+          if printf '%s\n' "$LISTING" | grep -Eq '(^|[[:space:]]|/)_metadata(/|$)'; then
+            echo "::error::Unexpected _metadata/ entry found in $ZIP_PATH"
+            exit 1
+          fi
+          if printf '%s\n' "$LISTING" | grep -Fq '.DS_Store'; then
+            echo "::error::Unexpected .DS_Store entry found in $ZIP_PATH"
+            exit 1
+          fi
