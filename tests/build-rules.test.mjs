@@ -315,6 +315,20 @@ test("cosmetic selectors reject overly broad masks and stay synced between cosme
       );
     }
   }
+  for (const [domain, rules] of Object.entries(
+    cosmeticConfig.siteProcedural
+  )) {
+    assert.ok(
+      actualContentJs.includes(`${JSON.stringify(domain)}: [`),
+      `Missing site-procedural domain in content.js: ${domain}`
+    );
+    for (const rule of rules) {
+      assert.ok(
+        actualContentJs.includes(JSON.stringify(rule)),
+        `Missing site-procedural rule for ${domain} in content.js`
+      );
+    }
+  }
   // Ensure content.js remains a classic script (no ES module import/export)
   assert.equal(/^\s*(?:import|export)\b/m.test(actualContentJs), false);
 

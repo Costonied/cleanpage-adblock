@@ -512,7 +512,78 @@ export function validateCosmeticSelectorsConfig(config) {
     }
   }
 
-  return { ads, annoyances, scrollUnlockSelectors, siteSpecific };
+  const siteProcedural = {};
+  if (config.siteProcedural !== undefined) {
+    if (
+      !config.siteProcedural ||
+      typeof config.siteProcedural !== "object" ||
+      Array.isArray(config.siteProcedural)
+    ) {
+      throw new Error('Cosmetic selectors "siteProcedural" must be an object');
+    }
+
+    const validateSafeSelector = (raw, label) => {
+      if (typeof raw !== "string") {
+        throw new Error(`Non-string selector in "${label}"`);
+      }
+      const sel = raw.trim();
+      if (!sel || /[{};@]|\/\*|\*\//.test(sel)) {
+        throw new Error(`Unsafe CSS selector in "${label}": "${raw}"`);
+      }
+      for (const forbidden of DISALLOWED_BROAD_SELECTORS) {
+        if (forbidden.test(sel)) {
+          throw new Error(
+            `Overly broad selector disallowed in "${label}": "${sel}"`
+          );
+        }
+      }
+      return sel;
+    };
+
+    const rawDomains = Object.keys(config.siteProcedural).sort((a, b) =>
+      a.localeCompare(b)
+    );
+    for (const rawDomain of rawDomains) {
+      const host = normalizeHost(rawDomain);
+      if (!host) {
+        throw new Error(
+          `Invalid domain key in cosmetic selectors "siteProcedural": "${rawDomain}"`
+        );
+      }
+      const rules = config.siteProcedural[rawDomain];
+      if (!Array.isArray(rules) || rules.length === 0) {
+        throw new Error(
+          `Cosmetic selectors "siteProcedural.${host}" must be a non-empty array`
+        );
+      }
+      const normalizedRules = rules.map((rule, idx) => {
+        if (!rule || typeof rule !== "object" || Array.isArray(rule)) {
+          throw new Error(
+            `Invalid procedural rule at siteProcedural.${host}[${idx}]`
+          );
+        }
+        const containerSelector = validateSafeSelector(
+          rule.containerSelector,
+          `siteProcedural.${host}[${idx}].containerSelector`
+        );
+        const excludeSelector =
+          rule.excludeSelector !== undefined && rule.excludeSelector !== ""
+            ? validateSafeSelector(
+                rule.excludeSelector,
+                `siteProcedural.${host}[${idx}].excludeSelector`
+              )
+            : "";
+        const maxLinks =
+          Number.isInteger(rule.maxLinks) && rule.maxLinks >= 0
+            ? rule.maxLinks
+            : 6;
+        return { containerSelector, excludeSelector, maxLinks };
+      });
+      siteProcedural[host] = normalizedRules;
+    }
+  }
+
+  return { ads, annoyances, scrollUnlockSelectors, siteSpecific, siteProcedural };
 }
 
 export function renderCosmeticCss(cosmeticConfig) {
@@ -551,7 +622,7 @@ export function renderCosmeticCss(cosmeticConfig) {
 }
 
 export function renderContentJsSelectorsBlock(cosmeticConfig) {
-  const { ads, annoyances, siteSpecific } =
+  const { ads, annoyances, siteSpecific, siteProcedural } =
     validateCosmeticSelectorsConfig(cosmeticConfig);
 
   const formatArray = (name, items) => {
@@ -573,6 +644,20 @@ export function renderContentJsSelectorsBlock(cosmeticConfig) {
     return `  const ${name} = {\n${entries.join("\n")}\n  };`;
   };
 
+  const formatProceduralMap = (name, map) => {
+    const domains = Object.keys(map).sort((a, b) => a.localeCompare(b));
+    if (domains.length === 0) {
+      return `  const ${name} = {};`;
+    }
+    const entries = domains.map((domain) => {
+      const items = map[domain]
+        .map((rule) => `      ${JSON.stringify(rule)},`)
+        .join("\n");
+      return `    ${JSON.stringify(domain)}: [\n${items}\n    ],`;
+    });
+    return `  const ${name} = {\n${entries.join("\n")}\n  };`;
+  };
+
   return [
     GENERATED_SELECTORS_START,
     formatArray("BASE_COSMETIC_SELECTORS", ads),
@@ -580,6 +665,8 @@ export function renderContentJsSelectorsBlock(cosmeticConfig) {
     formatArray("ANNOYANCE_SELECTORS", annoyances),
     "",
     formatSiteMap("SITE_COSMETIC_SELECTORS", siteSpecific),
+    "",
+    formatProceduralMap("SITE_PROCEDURAL_RULES", siteProcedural),
     GENERATED_SELECTORS_END,
   ].join("\n");
 }

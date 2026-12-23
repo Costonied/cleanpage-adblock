@@ -41,6 +41,9 @@ metrika.yandex.ru thirdParty
 informer.yandex.ru
 top-fwz1.mail.ru
 top.mail.ru thirdParty
+xray.mail.ru
+stats.dzen.ru
+wcm.weborama-tech.ru
 counter.yadro.ru
 www.tns-counter.ru
 counter.rambler.ru

@@ -33,7 +33,19 @@ class MockElement {
     this.naturalHeight = 0;
     this.complete = true;
     this.currentSrc = "";
+    this.disabled = false;
     this._textContent = null;
+    this._inlineStyle = new Map();
+    this.style = {
+      getPropertyValue: (prop) => this._inlineStyle.get(prop)?.value || "",
+      getPropertyPriority: (prop) => this._inlineStyle.get(prop)?.priority || "",
+      setProperty: (prop, value, priority = "") => {
+        this._inlineStyle.set(prop, { value: String(value), priority: String(priority) });
+      },
+      removeProperty: (prop) => {
+        this._inlineStyle.delete(prop);
+      },
+    };
 
     for (const [key, value] of Object.entries(attrs)) {
       if (key === "naturalWidth" || key === "naturalHeight" || key === "complete" || key === "currentSrc") {
@@ -122,13 +134,44 @@ class MockElement {
     }
     return false;
   }
+
+  matches(selectorString) {
+    const selectors = splitTopLevelCommas(selectorString)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return selectors.some((sel) => matchesSimpleSelector(this, sel));
+  }
+
+  querySelectorAll(selectorString) {
+    const selectors = splitTopLevelCommas(selectorString)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const matched = [];
+    const walk = (node) => {
+      for (const child of node.children) {
+        for (const sel of selectors) {
+          if (matchesSimpleSelector(child, sel)) {
+            matched.push(child);
+            break;
+          }
+        }
+        walk(child);
+      }
+    };
+    walk(this);
+    return matched;
+  }
+
+  querySelector(selectorString) {
+    return this.querySelectorAll(selectorString)[0] || null;
+  }
 }
 
 function matchesSimpleSelector(el, rawPart) {
   let part = rawPart.trim();
   if (!part) return false;
 
-  // Handle :has(> ...)
+  // Handle :has(...) (both direct-child `> ...` and descendant selectors)
   const hasIdx = part.indexOf(":has(");
   if (hasIdx !== -1 && part.endsWith(")")) {
     const basePart = part.slice(0, hasIdx).trim();
@@ -151,6 +194,61 @@ function matchesSimpleSelector(el, rawPart) {
         candidates = nextCandidates;
       }
       return false;
+    }
+    // Descendant match inside :has(...)
+    const stack = [...el.children];
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      if (matchesSimpleSelector(cur, inner)) return true;
+      stack.push(...cur.children);
+    }
+    return false;
+  }
+
+  // Handle top-level direct child combinator `A > B` (outside parentheses)
+  let parenDepth = 0;
+  let splitIdx = -1;
+  for (let i = 0; i < part.length; i += 1) {
+    const ch = part[i];
+    if (ch === "(" || ch === "[") parenDepth += 1;
+    else if (ch === ")" || ch === "]") parenDepth -= 1;
+    else if (ch === ">" && parenDepth === 0) {
+      splitIdx = i;
+      break;
+    }
+  }
+  if (splitIdx !== -1) {
+    const parentSel = part.slice(0, splitIdx).trim();
+    const childSel = part.slice(splitIdx + 1).trim();
+    return Boolean(
+      el.parentElement &&
+        matchesSimpleSelector(el, childSel) &&
+        matchesSimpleSelector(el.parentElement, parentSel)
+    );
+  }
+
+  // Handle top-level descendant combinator `A B` (outside parentheses/brackets)
+  let spaceIdx = -1;
+  parenDepth = 0;
+  for (let i = 0; i < part.length; i += 1) {
+    const ch = part[i];
+    if (ch === "(" || ch === "[") parenDepth += 1;
+    else if (ch === ")" || ch === "]") parenDepth -= 1;
+    else if (ch === " " && parenDepth === 0) {
+      spaceIdx = i;
+      break;
+    }
+  }
+  if (spaceIdx !== -1) {
+    const ancestorSel = part.slice(0, spaceIdx).trim();
+    const selfSel = part.slice(spaceIdx + 1).trim();
+    if (!matchesSimpleSelector(el, selfSel)) {
+      return false;
+    }
+    let cur = el.parentElement;
+    while (cur) {
+      if (matchesSimpleSelector(cur, ancestorSel)) return true;
+      cur = cur.parentElement;
     }
     return false;
   }
@@ -227,7 +325,9 @@ function createHarness({ hostname = "example.com", settings = null } = {}) {
   const storageListeners = [];
   const messageListeners = [];
   let observerCallback = null;
+  let attrObserverCallback = null;
   let observerDisconnected = false;
+  let attrObserverDisconnected = false;
 
   function walkElements(root, cb) {
     for (const child of root.children) {
@@ -271,14 +371,25 @@ function createHarness({ hostname = "example.com", settings = null } = {}) {
 
   class MockMutationObserver {
     constructor(cb) {
-      observerCallback = cb;
-      observerDisconnected = false;
+      this._cb = cb;
+      this._isAttr = false;
     }
-    observe() {
-      observerDisconnected = false;
+    observe(_target, options = {}) {
+      if (options.attributes) {
+        this._isAttr = true;
+        attrObserverCallback = this._cb;
+        attrObserverDisconnected = false;
+      } else {
+        observerCallback = this._cb;
+        observerDisconnected = false;
+      }
     }
     disconnect() {
-      observerDisconnected = true;
+      if (this._isAttr) {
+        attrObserverDisconnected = true;
+      } else {
+        observerDisconnected = true;
+      }
     }
   }
 
@@ -358,6 +469,12 @@ function createHarness({ hostname = "example.com", settings = null } = {}) {
     flushTimers();
   }
 
+  function triggerRootAttrMutation() {
+    if (attrObserverCallback && !attrObserverDisconnected) {
+      attrObserverCallback([{ type: "attributes" }]);
+    }
+  }
+
   function emitSettingsChange(nextSettings) {
     for (const listener of storageListeners) {
       listener(
@@ -391,7 +508,9 @@ function createHarness({ hostname = "example.com", settings = null } = {}) {
     body,
     documentMock,
     runScript,
+    flushTimers,
     triggerMutation,
+    triggerRootAttrMutation,
     emitSettingsChange,
     emitWindowError,
     getCosmeticCount,
@@ -655,4 +774,322 @@ test("Custom domain-scoped selectors and allowlist pause/resume work cleanly", (
   assert.equal(wrapper.getAttribute("data-cleanpage-collapsed"), null);
   assert.equal(h.isObserverDisconnected(), true);
   assert.equal(h.getCosmeticCount(), 0);
+});
+
+test("Mail.ru top TGB banner, sidebar TGBV cards, fullscreen overlay, and Dzen RTB feed cards collapse without touching real widgets", () => {
+  const h = createHarness({ hostname: "mail.ru" });
+
+  // 1. Top horizontal banner under search bar (closed Shadow DOM Yandex Direct inside .tgb-wrapper)
+  const topBannerSlot = el("div", {}, [
+    el("div", { class: "tgb-wrapper__trap" }, [
+      el("div", { class: "tgb-wrapper allow-overflow" }, [
+        el("div", { class: "tgb-wrapper__container" }, [
+          el("div", { class: "mailru-visibility-check", id: "mailru179802" }),
+          el("div", { id: "yandex_ad_R-443824-159_1-pixel1" }, [
+            el("div", { id: "yandex_ad_R-443824-159_1" }, [
+              el("div", { class: "csr-uniq27" }),
+            ]),
+          ]),
+        ]),
+      ]),
+    ]),
+  ]);
+
+  // 2. Left sidebar: Login + Ad Card + Horoscope widget
+  const loginWidget = el("div", { class: "widget__container" }, [
+    el("button", {}, ["Войти"]),
+  ]);
+  const sidebarAdWidget = el("div", { class: "widget__container" }, [
+    el("div", {}, [
+      el("div", { class: "tgbv-wrapper__trap" }, [
+        el("div", { class: "tgbv-wrapper" }, [
+          el("div", { class: "tgbv-wrapper__container" }, [
+            el("div", { class: "mailru-visibility-check", id: "mailru179803" }, [
+              el("div", { class: "trg-b-wrap trg-b-media", id: "trg-b-167" }),
+            ]),
+          ]),
+        ]),
+      ]),
+    ]),
+  ]);
+  const horoscopeWidget = el("div", { class: "widget__container" }, [
+    el("h3", {}, ["Гороскоп"]),
+  ]);
+  const leftCol = el("div", { class: "grid__lcol" }, [
+    loginWidget,
+    sidebarAdWidget,
+    horoscopeWidget,
+  ]);
+
+  // 3. Dzen feed row with 1 RTB ad card and 1 real news card
+  const adFeedCell = el("div", { class: "mailru-morda-desktop--feed__itemWrap-U8" }, [
+    el("div", { class: "mailru-morda-desktop--feed__item-gh", id: "1329247693933" }, [
+      el("div", { class: "mailru-morda-desktop--adaptive-card-grid__isMailru-1L" }, [
+        el("div", { class: "mailru-morda-desktop--adaptive-card-grid__container-2l" }, [
+          el(
+            "article",
+            {
+              id: "card-rtb",
+              "data-testid": "card-rtb",
+              "aria-label": "Карточка рекламы",
+            },
+            [
+              el("div", {
+                "data-testid": "card-rtb-ad",
+                "data-ad-type": "mytarget",
+              }),
+            ]
+          ),
+        ]),
+      ]),
+    ]),
+  ]);
+  const realFeedCell = el("div", { class: "mailru-morda-desktop--feed__itemWrap-U8" }, [
+    el("article", {}, [el("h2", {}, ["Реальная новость"])]),
+  ]);
+  const zenRow = el("div", { class: "feed__row", "data-testid": "zen-row-0" }, [
+    adFeedCell,
+    realFeedCell,
+  ]);
+
+  // 4. Fullscreen interstitial ad overlay
+  const fullscreenAdWrap = el("div", {}, [
+    el("div", { class: "fullscreen-ad-wrapper" }, [
+      el("div", { id: "ssp-b-241620174" }),
+    ]),
+  ]);
+
+  const mainCol = el("div", { class: "grid__main-col" }, [
+    topBannerSlot,
+    zenRow,
+  ]);
+  h.body.appendChild(leftCol);
+  h.body.appendChild(mainCol);
+  h.body.appendChild(fullscreenAdWrap);
+
+  h.runScript();
+
+  const siteStyle = h.documentMock.getElementById("cleanpage-site-cosmetic-style");
+  assert.ok(siteStyle, "Expected site-specific style tag on mail.ru");
+  assert.ok(siteStyle.textContent.includes(".tgb-wrapper__trap"));
+  assert.ok(siteStyle.textContent.includes(".widget__container:has(.tgbv-wrapper)"));
+  assert.ok(
+    siteStyle.textContent.includes(
+      '[data-testid^="zen-row-"] > div:has([data-testid="card-rtb"])'
+    )
+  );
+
+  // Outer empty wrappers collapse cleanly
+  assert.equal(topBannerSlot.getAttribute("data-cleanpage-collapsed"), "1");
+  assert.equal(fullscreenAdWrap.getAttribute("data-cleanpage-collapsed"), "1");
+
+  // Real widgets and feed rows stay untouched
+  assert.equal(leftCol.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(loginWidget.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(horoscopeWidget.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(zenRow.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(realFeedCell.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(mainCol.getAttribute("data-cleanpage-collapsed"), null);
+
+  // 4 distinct ad slots counted: top banner, sidebar card, Dzen RTB card, fullscreen overlay
+  assert.equal(h.getCosmeticCount(), 4);
+});
+
+test("Mail.ru anti-adblock fallback cards (randomized classes, 'Реклама 0+', 'lavka.promo.page · Реклама', inline display !important) collapse without touching news mentioning 'рекламы'", () => {
+  const h = createHarness({ hostname: "mail.ru" });
+
+  // Obfuscated top banner under search bar (NO .tgb-wrapper!) with inline display:block !important
+  const fallbackTopAd = el("div", { class: "rnd-x91a" }, [
+    el("div", { class: "rnd-inner" }, [
+      el("a", { href: "https://lavka.promo.page" }, [
+        el("div", {}, ["Пример меню на день из готовых блюд и продуктов Лавки"]),
+      ]),
+      el("div", { class: "rnd-meta" }, ["lavka.promo.page · Реклама"]),
+    ]),
+  ]);
+  fallbackTopAd.style.setProperty("display", "block", "important");
+
+  // Real news list with a headline mentioning "рекламы" -> MUST NOT be hidden!
+  const newsBlock = el("div", { class: "news-list" }, [
+    el("a", { href: "/news/1" }, ["В России изменились правила рекламы в интернете"]),
+    el("a", { href: "/news/2" }, ["Как работает реклама в поиске"]),
+    el("a", { href: "/news/3" }, ["Обычная новость 3"]),
+  ]);
+
+  // Search bar -> MUST NOT be hidden
+  const searchBlock = el("div", { class: "search-box" }, [
+    el("form", {}, [el("input", { type: "search" })]),
+  ]);
+
+  const mainSlot = el("div", { slot: "main-column" }, [
+    searchBlock,
+    fallbackTopAd,
+    newsBlock,
+  ]);
+  const mainCol = el("div", { class: "grid__main-col" }, [mainSlot]);
+
+  // Obfuscated left sidebar card (NO .tgbv-wrapper!) with "Реклама 0+" badge
+  const fallbackSidebarAd = el("div", { class: "widget__container rnd-k12" }, [
+    el("div", { class: "rnd-card" }, [
+      el("span", { class: "rnd-badge" }, ["Реклама 0+"]),
+      el("div", {}, ["Участвуй в Елке желаний"]),
+      el("a", { href: "https://елкажеланий.рф" }, ["Подробнее"]),
+    ]),
+  ]);
+  const horoscopeCard = el("div", { class: "widget__container" }, [
+    el("div", {}, ["Гороскоп"]),
+  ]);
+  const leftCol = el("div", { class: "grid__lcol" }, [
+    fallbackSidebarAd,
+    horoscopeCard,
+  ]);
+
+  h.body.appendChild(leftCol);
+  h.body.appendChild(mainCol);
+  h.runScript();
+
+  // Both obfuscated anti-adblock cards are procedurally collapsed + inline display overridden
+  assert.equal(fallbackTopAd.getAttribute("data-cleanpage-collapsed"), "1");
+  assert.equal(fallbackTopAd.getAttribute("data-cleanpage-collapsed-kind"), "procedural");
+  assert.equal(fallbackTopAd.style.getPropertyValue("display"), "none");
+  assert.equal(fallbackSidebarAd.getAttribute("data-cleanpage-collapsed"), "1");
+
+  // Search, news list mentioning "рекламы", and horoscope stay completely untouched
+  assert.equal(searchBlock.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(newsBlock.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(horoscopeCard.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(mainSlot.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(mainCol.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(leftCol.getAttribute("data-cleanpage-collapsed"), null);
+});
+
+test("Cosmetic integrity guard restores root attribute and <style> if page scripts remove or disable them after document_start", () => {
+  const h = createHarness({ hostname: "mail.ru" });
+  // Simulate document_start before <head> exists
+  h.documentMock.head = null;
+  h.runScript();
+
+  const initialStyle = h.documentMock.getElementById("cleanpage-site-cosmetic-style");
+  assert.ok(initialStyle);
+  assert.equal(initialStyle.parentElement, h.html);
+
+  // Page parses <head>, strips data-cleanpage-cosmetic from <html>, and removes/disables our <style>
+  h.documentMock.head = h.head;
+  h.html.removeAttribute("data-cleanpage-cosmetic");
+  initialStyle.disabled = true;
+  initialStyle.remove();
+
+  // Attribute observer restores immediately
+  h.triggerRootAttrMutation();
+
+  assert.equal(h.html.getAttribute("data-cleanpage-cosmetic"), "on");
+  const restoredStyle = h.documentMock.getElementById("cleanpage-site-cosmetic-style");
+  assert.ok(restoredStyle, "Expected site style to be restored");
+  assert.equal(restoredStyle.parentElement, h.head, "Expected site style to move into <head>");
+  assert.equal(restoredStyle.disabled, false);
+});
+
+test("Mail.ru F5 anti-adblock obfuscation (randomized columns, 900+ decoy divs, homoglyph 'Peĸлaмa' split across divs and hidden decoy spans) collapses and stays collapsed across re-sweeps", () => {
+  const h = createHarness({ hostname: "mail.ru" });
+
+  // Build 600 empty decoy divs to exceed old 120-node scan cap
+  const topDecoys = [];
+  for (let i = 0; i < 600; i += 1) {
+    topDecoys.push(el("div", { class: `DELouD${i}` }));
+  }
+
+  // Split homoglyph "Peĸлaмa" across 3 child divs (Latin P, e, U+0138 ĸ, a)
+  const splitHomoglyphBadge = el("div", { class: "DELouWm" }, [
+    el("div", { class: "DELouWm" }, ["P"]),
+    el("div", { class: "DELouWm" }, ["e\u0138\u043Ba\u043C"]),
+    el("div", { class: "DELouWm" }, ["a"]),
+  ]);
+  const topObfuscatedAd = el("div", {}, [
+    el("div", { class: "DELou7P" }, [
+      ...topDecoys,
+      el("div", { class: "DELouWF" }, [
+        el("canvas", { class: "DELouW0" }),
+        el("div", { class: "DELou8g" }, [
+          el("div", { class: "DELou8C" }, ["osetr30.com"]),
+          splitHomoglyphBadge,
+        ]),
+      ]),
+    ]),
+  ]);
+
+  const searchBlock = el("div", { id: "DELouDI7" }, [
+    el("form", {}, [el("input", { type: "search" })]),
+  ]);
+
+  const mainSlot = el("div", { slot: "main-column" }, [
+    searchBlock,
+    topObfuscatedAd,
+  ]);
+  const obfuscatedMainCol = el("div", { class: "DELouWD ege-jecd__hz1yb2" }, [
+    mainSlot,
+  ]);
+
+  // Left column with randomized class (NO .grid__lcol!), 300 decoy divs,
+  // and hidden display:none decoy text inside homoglyph badge: Peĸлa<div style="display:none">eP</div>мa
+  const leftDecoys = [];
+  for (let i = 0; i < 300; i += 1) {
+    leftDecoys.push(el("div", { class: `WQrh1D${i}` }));
+  }
+  const hiddenDecoySpan = el("div", { class: "WQrh1Og" }, ["eP"]);
+  hiddenDecoySpan.style.setProperty("display", "none");
+
+  const leftObfuscatedAd = el("div", { class: "widget__container ege-jecd__1xvfbnh" }, [
+    el("div", { class: "WQrh1Wrap" }, [
+      ...leftDecoys,
+      el("div", { class: "WQrh1LN" }, [
+        el("div", { class: "WQrh1OE" }, ["Pe\u0138\u043Ba", hiddenDecoySpan, "\u043Ca"]),
+      ]),
+      el("div", {}, ["СВОя карьера"]),
+    ]),
+  ]);
+
+  const mailboxWidget = el("div", { class: "widget__container ege-jecd__1xvfbnh" }, [
+    el("div", { id: "mailbox" }, [el("button", {}, ["Войти"])]),
+  ]);
+  const weatherWidget = el("div", { class: "widget__container ege-jecd__1xvfbnh" }, [
+    el("div", {}, ["Москва +3°"]),
+  ]);
+
+  const obfuscatedLeftCol = el("div", { class: "DELouBS ege-jecd__hz1yb2" }, [
+    mailboxWidget,
+    leftObfuscatedAd,
+    weatherWidget,
+  ]);
+
+  const grid = el("main", { id: "grid", class: "DELouQO" }, [
+    el("div", { class: "DELouB0 DELou6G" }, [
+      obfuscatedLeftCol,
+      obfuscatedMainCol,
+    ]),
+  ]);
+
+  h.body.appendChild(grid);
+  h.runScript();
+
+  assert.equal(topObfuscatedAd.getAttribute("data-cleanpage-collapsed"), "1");
+  assert.equal(topObfuscatedAd.getAttribute("data-cleanpage-collapsed-kind"), "procedural");
+  assert.equal(leftObfuscatedAd.getAttribute("data-cleanpage-collapsed"), "1");
+  assert.equal(leftObfuscatedAd.getAttribute("data-cleanpage-collapsed-kind"), "procedural");
+
+  // Re-running collapse pass (e.g. post-load sweep / DOM mutation) keeps them collapsed
+  h.flushTimers();
+  h.triggerMutation();
+  assert.equal(topObfuscatedAd.getAttribute("data-cleanpage-collapsed"), "1");
+  assert.equal(leftObfuscatedAd.getAttribute("data-cleanpage-collapsed"), "1");
+
+  // Real widgets & search bar stay untouched
+  assert.equal(searchBlock.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(mailboxWidget.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(weatherWidget.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(obfuscatedLeftCol.getAttribute("data-cleanpage-collapsed"), null);
+  assert.equal(mainSlot.getAttribute("data-cleanpage-collapsed"), null);
+
+  // Site style includes .balloon_ad-info
+  const siteStyle = h.documentMock.getElementById("cleanpage-site-cosmetic-style");
+  assert.ok(siteStyle.textContent.includes(".balloon_ad-info"));
 });

@@ -55,6 +55,8 @@ yandex.ru/an/ thirdParty
 yandex.com/ads/ thirdParty
 yandex.com/adfox/ thirdParty
 yastatic.net/partner-code-bundles/ thirdParty
+avatars.mds.yandex.net/get-direct/
+avatars.mds.yandex.net/get-adfox-content/
 
 # --- VK / Mail.ru / MyTarget / Rambler / RU & CIS Ad Networks ---
 ad.mail.ru
@@ -62,6 +64,7 @@ skcrtxr.com thirdParty
 r.mradx.net
 target.my.com
 ads.vk.com
+ads.vk.ru
 ad.vk.com
 ads.my.com
 rs.mail.ru
