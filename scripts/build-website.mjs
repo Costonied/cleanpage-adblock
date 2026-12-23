@@ -68,7 +68,8 @@ function renderSubhead() {
         <h1 class="Subhead-heading">CleanPage AdBlock for Google Chrome</h1>
         <div class="Subhead-actions">
           <a
-            href="https://chromewebstore.google.com/"
+            href="https://chromewebstore.google.com/detail/joddhdppmoehkliekeoehkgkmellgeei"
+            target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary"
           >

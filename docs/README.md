@@ -21,7 +21,7 @@ Self-contained static website built on official `@primer/css` (`dark_dimmed` the
 - `CNAME` binds `cleanpage.isavin.dev`; its DNS CNAME points directly to `costonied.github.io`. Keep **Enforce HTTPS** enabled.
 - `.nojekyll` serves the static files as-is, including `.well-known/security.txt`. GitHub Pages does not apply custom HTTP security headers from the former reverse proxy.
 
-## Post-Publication Placeholders
+## Configured Links
 
-1. **Chrome Web Store URL** in `scripts/build-website.mjs` (`Add to Chrome` button currently links to `https://chromewebstore.google.com/` - replace with the published item URL once approved and run `npm run build:website`).
+1. **Chrome Web Store URL** in `scripts/build-website.mjs` (`Add to Chrome` button links to `https://chromewebstore.google.com/detail/joddhdppmoehkliekeoehkgkmellgeei`).
 2. **Support Email** is set to `isavin.dev@gmail.com`.
