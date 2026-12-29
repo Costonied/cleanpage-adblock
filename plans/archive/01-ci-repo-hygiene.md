@@ -44,7 +44,7 @@
   - Добавить превью интерфейса из `store-assets/` (popup / options)
 
 ### 5. Мелкая доработка для будущего релиза
-- [ ] _(Перенесено в `v1.1.0`)_ Добавить `"homepage_url": "https://cleanpage.isavin.dev/"` в `extension/manifest.json` (оставлено открытым, чтобы код `extension/` в `main` точно совпадал с отправленным на модерацию `v1.0.0`)
+- [x] _(Выполнено в `v1.1.0`)_ Добавить `"homepage_url": "https://cleanpage.isavin.dev/"` в `extension/manifest.json`
 
 ---
 

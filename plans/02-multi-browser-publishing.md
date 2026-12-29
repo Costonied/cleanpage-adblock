@@ -3,7 +3,7 @@
 **Статус:** Не начат  
 **Приоритет:** Высокий  
 **Оценка:** 2–4 часа (Edge ~30 мин, Firefox ~2–3 ч)  
-**Зависимости:** Желательно после одобрения `v1.0.0` в Chrome Web Store (чтобы убедиться, что нет замечаний к манифесту/политике)
+**Зависимости:** `v1.0.0` одобрен в Chrome Web Store — можно публиковать `v1.1.0` в Edge Add-ons без ожидания
 
 ---
 
@@ -16,7 +16,7 @@ Microsoft Edge основан на Chromium и полностью поддерж
 - [ ] Проверить `extension/` локально в Microsoft Edge (`edge://extensions/` → Developer mode → Load unpacked):
   - Проверить счётчик на бейдже (`setExtensionActionOptions({ displayActionCountAsBadgeText: true })`)
   - Проверить popup, паузу на сайте, настройки, экспорт/импорт JSON
-- [ ] Загрузить существующий архив `dist/cleanpage-adblock-v1.0.0.zip` в Partner Center.
+- [ ] Загрузить актуальный архив `dist/cleanpage-adblock-v1.1.0.zip` в Partner Center.
 - [ ] Заполнить карточку магазина из готовых файлов:
   - Тексты: `store-assets/listing-en.md` и `store-assets/listing-ru.md`
   - Иконка и скриншоты: `store-assets/icons/store-icon-128.png`, `store-assets/screenshot-*-1280x800.png`, `store-assets/promo-small-440x280.png`
